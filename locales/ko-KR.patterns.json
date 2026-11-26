@@ -1,0 +1,1438 @@
+[
+  {
+    "source": "Microphone blocked. Allow in {0}.",
+    "target": "마이크가 차단되었습니다. {0}에서 허용하세요."
+  },
+  {
+    "source": "Microphone access for {0} was denied. Quit and reopen the app to be asked again.",
+    "target": "{0}의 마이크 접근이 거부되었습니다. 다시 요청하려면 앱을 종료하고 여세요."
+  },
+  {
+    "source": "Playback speed {0}x",
+    "target": "재생 속도 {0}배"
+  },
+  {
+    "source": "Zoom {0}%, reset to fit",
+    "target": "확대·축소 {0}%, 화면에 맞추려면 초기화"
+  },
+  {
+    "source": "Open in {0}",
+    "target": "{0}에서 열기"
+  },
+  {
+    "source": "Open {0} skill",
+    "target": "{0} 스킬 열기"
+  },
+  {
+    "source": "Source {0}",
+    "target": "출처 {0}"
+  },
+  {
+    "source": "Missing Worker RPC batch result for {0} (id={1})",
+    "target": "{0}의 작업자 RPC 일괄 결과가 없습니다 (ID={1})"
+  },
+  {
+    "source": "The browser blocked the download of {0}",
+    "target": "브라우저가 {0} 다운로드를 차단했습니다"
+  },
+  {
+    "source": "script timed out after {0}ms",
+    "target": "{0}ms 후 스크립트 실행 시간이 초과되었습니다"
+  },
+  {
+    "source": "Nothing is running on port {0}",
+    "target": "{0} 포트에서 실행 중인 서버가 없습니다"
+  },
+  {
+    "source": "The preview did not respond on port {0}.",
+    "target": "{0} 포트에서 미리보기 서버가 응답하지 않았습니다."
+  },
+  {
+    "source": "Resume the conversation to start its workspace again, then start the server on port {0} and retry.",
+    "target": "대화를 다시 시작하여 작업 공간을 실행한 뒤 {0} 포트에서 서버를 시작하고 다시 시도하세요."
+  },
+  {
+    "source": "{0}. View site information",
+    "target": "{0}. 사이트 정보 보기"
+  },
+  {
+    "source": "Open {0}",
+    "target": "{0} 열기"
+  },
+  {
+    "source": "{0} download progress",
+    "target": "{0} 다운로드 진행률"
+  },
+  {
+    "source": "Show {0} in folder",
+    "target": "{0}을 폴더에서 보기"
+  },
+  {
+    "source": "Remove {0} from list",
+    "target": "목록에서 {0} 제거"
+  },
+  {
+    "source": "Cancel {0}",
+    "target": "{0} 취소"
+  },
+  {
+    "source": "{0} is currently unable to handle this request.",
+    "target": "{0}에서 현재 이 요청을 처리할 수 없습니다."
+  },
+  {
+    "source": "{0} could not find the requested page.",
+    "target": "{0}에서 요청한 페이지를 찾지 못했습니다."
+  },
+  {
+    "source": "Give each Best of N fork a full clone of your workspace, including its local commit history. Choosing a winner then gives your workspace that fork's state, so the commits it made are kept. Forks take longer to create than the default CitC clone.{0}",
+    "target": "비교할 각 대화에 로컬 커밋 이력을 포함한 작업 공간 전체 복제본을 제공합니다. 선택한 결과의 작업 공간 상태와 커밋이 유지됩니다. 기본 CitC 복제보다 생성 시간이 오래 걸립니다.{0}"
+  },
+  {
+    "source": "Give each Best of N fork its own clone of your Git repository instead of a copy-on-write overlay. Each fork is then a real repository, so commits it makes are kept when you choose it as the winner. Forks take longer to create, and the wait grows with the size of your repository.{0}",
+    "target": "비교할 각 대화에 쓰기 시 복사 방식 대신 독립된 Git 저장소 복제본을 제공합니다. 선택한 결과의 커밋이 유지됩니다. 생성 시간이 더 걸리며 저장소가 클수록 대기 시간이 늘어납니다.{0}"
+  },
+  {
+    "source": "When toggled on, {0} collects usage data to help Google enhance performance and features.",
+    "target": "이 기능을 켜면 {0}에서 사용 정보를 수집하여 구글의 성능·기능 개선에 활용합니다."
+  },
+  {
+    "source": "Receive product updates, tips, and promotions from Google {0} via email.",
+    "target": "구글 {0}의 제품 업데이트·사용 팁·홍보 정보를 이메일로 받습니다."
+  },
+  {
+    "source": "Your plan: {0}",
+    "target": "현재 요금제: {0}"
+  },
+  {
+    "source": "Sign in to use {0}!",
+    "target": "{0}을 사용하려면 로그인하세요!"
+  },
+  {
+    "source": "Sign in from the {0} panel.",
+    "target": "{0} 패널에서 로그인하세요."
+  },
+  {
+    "source": "{0} (disabled by admin)",
+    "target": "{0} (관리자가 사용 중지함)"
+  },
+  {
+    "source": "Exited with code {0}.",
+    "target": "종료 코드 {0}."
+  },
+  {
+    "source": "Manage {0} app settings.",
+    "target": "{0} 앱 설정 관리."
+  },
+  {
+    "source": "Delete cookies for {0}",
+    "target": "{0}의 쿠키 삭제"
+  },
+  {
+    "source": "Reset {0} override{1}",
+    "target": "{0} 덮어쓴 설정 초기화"
+  },
+  {
+    "source": "When toggled on, {0} will use your AI credits to fulfill model requests once you're out of model quota. {1} will always use your model quota first before using AI credits.",
+    "target": "이 기능을 켜면 모델 한도를 소진한 뒤 {0}에서 AI 크레딧을 사용합니다. {1}은 AI 크레딧보다 모델 사용 한도를 먼저 사용합니다."
+  },
+  {
+    "source": "Available AI credits: {0}",
+    "target": "사용 가능한 AI 크레딧: {0}"
+  },
+  {
+    "source": "Stop {0} selected",
+    "target": "선택한 항목 {0}개 중지"
+  },
+  {
+    "source": "Stop {0}?",
+    "target": "{0}을 중지할까요?"
+  },
+  {
+    "source": "Stop {0}",
+    "target": "{0} 중지"
+  },
+  {
+    "source": "Honors standard VS Code shortcuts without collisions (e.g. {0}).",
+    "target": "충돌 없이 표준 VS Code 단축키를 사용합니다 (예: {0})."
+  },
+  {
+    "source": "Uses standalone Antigravity chords (e.g. {0}",
+    "target": "안티그래비티 전용 단축키를 사용합니다 (예: {0}"
+  },
+  {
+    "source": "Recording shortcut for {0}. Press keys to bind, Enter to save, Escape to cancel.",
+    "target": "{0} 단축키 기록 중. 키를 누른 뒤 Enter로 저장하거나 Escape로 취소하세요."
+  },
+  {
+    "source": "Shortcut {0} for {1}",
+    "target": "{1} 단축키 {0}",
+    "formats": {
+      "1": "ui"
+    }
+  },
+  {
+    "source": "Remove shortcut {0} for {1}",
+    "target": "{1} 단축키 {0} 제거",
+    "formats": {
+      "1": "ui"
+    }
+  },
+  {
+    "source": "Add shortcut for {0}",
+    "target": "{0} 단축키 추가",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "Reset {0} to default",
+    "target": "{0}을 기본값으로 초기화"
+  },
+  {
+    "source": "{0} {1} in {2} exceeded the customization budget and {3} excluded from context.",
+    "target": "{2}의 {0} {1} 항목이 맞춤 설정 예산을 넘어 문맥에서 제외되었습니다."
+  },
+  {
+    "source": "{0} {1} exceeded the rules budget and {2} demoted from full inline content to a file-path pointer.",
+    "target": "{0} {1} 항목이 규칙 예산을 넘어 전체 본문 대신 파일 경로 참조로 바뀌었습니다."
+  },
+  {
+    "source": "Show {0} breakdown{1}",
+    "target": "{0} 세부 내역 보기"
+  },
+  {
+    "source": "Exceeded the customization token budget ({0} tokens) and was excluded from context.",
+    "target": "맞춤 설정 토큰 예산({0}토큰)을 넘어 문맥에서 제외되었습니다."
+  },
+  {
+    "source": "{0} {1} in this MCP server ({2} tokens) exceeded the customization budget and were excluded from context.",
+    "target": "이 MCP 서버의 {0} {1} 항목({2}토큰)이 맞춤 설정 예산을 넘어 문맥에서 제외되었습니다."
+  },
+  {
+    "source": "All tools in this MCP server ({0} tokens) exceeded the customization budget and were excluded from context.",
+    "target": "이 MCP 서버의 모든 도구({0}토큰)가 맞춤 설정 예산을 넘어 문맥에서 제외되었습니다."
+  },
+  {
+    "source": "Exceeded the rules token budget. Full rule content ({0} tokens) was replaced with a lightweight file-path pointer in context.",
+    "target": "규칙 토큰 예산을 넘었습니다. 전체 본문({0}토큰)을 파일 경로 참조로 바꿨습니다."
+  },
+  {
+    "source": "Toggle {0}",
+    "target": "{0} 전환"
+  },
+  {
+    "source": "Move {0} {1}",
+    "target": "{0} 이동: {1}"
+  },
+  {
+    "source": "Remove {0}",
+    "target": "{0} 제거"
+  },
+  {
+    "source": "No matching languages for \"{0}\"",
+    "target": "\"{0}\"와 일치하는 언어 없음"
+  },
+  {
+    "source": "Choose {0}'s Voice",
+    "target": "{0}의 목소리 선택"
+  },
+  {
+    "source": "{0}, voice {1} of {2}",
+    "target": "{0}, 목소리 {1}/{2}"
+  },
+  {
+    "source": "Failed to delete recordings: {0}",
+    "target": "녹음 파일을 삭제하지 못했습니다: {0}"
+  },
+  {
+    "source": "This deletes {0} ({1}) from your machine. You can't undo this.",
+    "target": "이 컴퓨터에서 {0}({1})를 삭제합니다. 되돌릴 수 없습니다."
+  },
+  {
+    "source": "Revoke all: {0}",
+    "target": "모든 허용 취소: {0}"
+  },
+  {
+    "source": "All {0} will be revoked. The plugin will ask before doing this again.",
+    "target": "{0} 항목의 허용을 모두 취소합니다. 다시 수행하기 전에 플러그인이 승인을 요청합니다."
+  },
+  {
+    "source": "Failed to save cloud permission settings: {0}",
+    "target": "클라우드 권한 설정을 저장하지 못했습니다: {0}"
+  },
+  {
+    "source": "Build with {0} Plugins",
+    "target": "{0} 플러그인 모음"
+  },
+  {
+    "source": "Auth code for {0}",
+    "target": "{0} 인증 코드"
+  },
+  {
+    "source": "{0} {1} tool for {2}",
+    "target": "{2} 도구: {0} {1}"
+  },
+  {
+    "source": "Failed to save project Google3 configuration: {0}",
+    "target": "프로젝트의 Google3 구성을 저장하지 못했습니다: {0}"
+  },
+  {
+    "source": "Secret for {0}",
+    "target": "{0} 비밀 값"
+  },
+  {
+    "source": "New secret for {0}",
+    "target": "{0}의 새 비밀 값"
+  },
+  {
+    "source": "Make {0} the default {1} account",
+    "target": "{0}을 {1}의 기본 계정으로 지정"
+  },
+  {
+    "source": "Secret for a new {0} account",
+    "target": "새 {0} 계정의 비밀 값"
+  },
+  {
+    "source": "Label for {0}",
+    "target": "{0} 레이블"
+  },
+  {
+    "source": "Authorization code for {0}",
+    "target": "{0} 인증 코드"
+  },
+  {
+    "source": "More for {0}",
+    "target": "{0} 추가 옵션"
+  },
+  {
+    "source": "Couldn't disconnect {0}: {1}",
+    "target": "{0} 연결을 해제하지 못했습니다: {1}"
+  },
+  {
+    "source": "Add ({0})",
+    "target": "추가 ({0})"
+  },
+  {
+    "source": "Connect {0}",
+    "target": "{0} 연결"
+  },
+  {
+    "source": "Failed to save project: {0}",
+    "target": "프로젝트를 저장하지 못했습니다: {0}"
+  },
+  {
+    "source": "Delete {0}",
+    "target": "{0} 삭제"
+  },
+  {
+    "source": "Failed to delete {0}: {1}",
+    "target": "{0}을 삭제하지 못했습니다: {1}"
+  },
+  {
+    "source": "Duplicate {0} name",
+    "target": "중복된 {0} 이름"
+  },
+  {
+    "source": "Cannot add folder: \"{0}\" is not a valid folder location.",
+    "target": "폴더를 추가할 수 없습니다. \"{0}\"은 올바른 폴더 위치가 아닙니다."
+  },
+  {
+    "source": "Failed to resolve folder: {0} ({1})",
+    "target": "폴더 위치를 확인하지 못했습니다: {0} ({1})"
+  },
+  {
+    "source": "Failed to save project settings: {0}",
+    "target": "프로젝트 설정을 저장하지 못했습니다: {0}"
+  },
+  {
+    "source": "Failed to save project permissions: {0}",
+    "target": "프로젝트 권한을 저장하지 못했습니다: {0}"
+  },
+  {
+    "source": "Edit {0} name",
+    "target": "{0} 이름 수정"
+  },
+  {
+    "source": "this {0}",
+    "target": "이 {0}"
+  },
+  {
+    "source": "Version {0}",
+    "target": "버전 {0}"
+  },
+  {
+    "source": "Open {0}, {1}",
+    "target": "{0} 열기, {1}"
+  },
+  {
+    "source": "Open {0}, {1}. Summarizing call",
+    "target": "{0} 열기, {1}. 통화 요약 중"
+  },
+  {
+    "source": "Open {0}, {1}. {2}",
+    "target": "{0} 열기, {1}. {2}"
+  },
+  {
+    "source": "Couldn't connect to {0}",
+    "target": "{0}에 연결하지 못했습니다"
+  },
+  {
+    "source": "Remove {0} from Recent",
+    "target": "최근 목록에서 {0} 제거"
+  },
+  {
+    "source": "Show {0} in the list again",
+    "target": "{0}을 목록에 다시 표시"
+  },
+  {
+    "source": "Hide {0} from this list",
+    "target": "목록에서 {0} 숨기기"
+  },
+  {
+    "source": "SSH Config ({0})",
+    "target": "SSH 구성 ({0})"
+  },
+  {
+    "source": "{0} hidden hosts",
+    "target": "숨긴 호스트 {0}개"
+  },
+  {
+    "source": "You're signing in on {0}. Your sign-in stays on that machine.",
+    "target": "{0} 컴퓨터에서 로그인 중입니다. 로그인 정보는 해당 컴퓨터에만 저장됩니다."
+  },
+  {
+    "source": "Connected to {0}",
+    "target": "{0}에 연결됨"
+  },
+  {
+    "source": "This window's agents, files, and terminals are on {0}.",
+    "target": "이 창의 에이전트·파일·터미널은 {0}에 있습니다."
+  },
+  {
+    "source": "Amended commit on {0}.",
+    "target": "{0}의 커밋을 수정했습니다."
+  },
+  {
+    "source": "Failed to {0} conversation",
+    "target": "대화 작업에 실패했습니다: {0}"
+  },
+  {
+    "source": "“{0}” isn’t a valid folder name.",
+    "target": "“{0}”은 올바른 폴더 이름이 아닙니다."
+  },
+  {
+    "source": "Can’t create this path — “{0}” is a file, not a folder.",
+    "target": "경로를 만들 수 없습니다. “{0}”은 폴더가 아니라 파일입니다."
+  },
+  {
+    "source": "The folder “{0}” does not exist. Would you like to create it?",
+    "target": "“{0}” 폴더가 없습니다. 새로 만들까요?"
+  },
+  {
+    "source": "A file already exists at {0}.",
+    "target": "{0}에 파일이 이미 있습니다."
+  },
+  {
+    "source": "Show {0} More",
+    "target": "{0}개 더 보기"
+  },
+  {
+    "source": "See all ({0})",
+    "target": "모두 보기 ({0})"
+  },
+  {
+    "source": "Failed to unarchive project: {0}",
+    "target": "프로젝트 보관을 해제하지 못했습니다: {0}"
+  },
+  {
+    "source": "Failed to select workspace: {0}",
+    "target": "작업 공간을 선택하지 못했습니다: {0}"
+  },
+  {
+    "source": "Go to slide {0}",
+    "target": "{0}번 슬라이드로 이동"
+  },
+  {
+    "source": "Conversation {0}",
+    "target": "대화 {0}"
+  },
+  {
+    "source": "Open conversation {0}",
+    "target": "대화 {0} 열기"
+  },
+  {
+    "source": "Open the {0} plugin",
+    "target": "{0} 플러그인 열기"
+  },
+  {
+    "source": "Open image {0} of {1}",
+    "target": "이미지 열기 {0}/{1}"
+  },
+  {
+    "source": "Image {0}",
+    "target": "이미지 {0}"
+  },
+  {
+    "source": "Line {0} → {1}",
+    "target": "줄 {0} → {1}"
+  },
+  {
+    "source": "Copy {0}",
+    "target": "{0} 복사"
+  },
+  {
+    "source": "Waiting for approval to {0}{1}",
+    "target": "다음 작업 승인 대기 중: {0}{1}"
+  },
+  {
+    "source": "{0} waiting on you",
+    "target": "{0}개 항목이 입력을 기다립니다"
+  },
+  {
+    "source": "Sort and filter conversations ({0} active)",
+    "target": "대화 정렬·필터 (활성 {0}개)"
+  },
+  {
+    "source": "Marked {0} conversations as read",
+    "target": "대화 {0}개를 읽음으로 표시했습니다"
+  },
+  {
+    "source": "Help us improve {0}.",
+    "target": "{0} 개선에 도움을 주세요."
+  },
+  {
+    "source": "Failed to create project: {0}",
+    "target": "프로젝트를 만들지 못했습니다: {0}"
+  },
+  {
+    "source": "{0} folders in this project could not be loaded because their locations are invalid.",
+    "target": "위치가 올바르지 않아 이 프로젝트의 폴더 {0}개를 불러오지 못했습니다."
+  },
+  {
+    "source": "Showing first {0} references",
+    "target": "참조 {0}개까지 표시"
+  },
+  {
+    "source": "Unfold lines {0}-{1}",
+    "target": "{0}~{1}줄 펼치기"
+  },
+  {
+    "source": "Fold lines {0}-{1}",
+    "target": "{0}~{1}줄 접기"
+  },
+  {
+    "source": "Edit comment: {0}",
+    "target": "댓글 수정: {0}"
+  },
+  {
+    "source": "Artifact image {0}",
+    "target": "아티팩트 이미지 {0}"
+  },
+  {
+    "source": "Worked for {0}",
+    "target": "작업 시간 {0}",
+    "formats": {
+      "0": "duration"
+    }
+  },
+  {
+    "source": "Show {0} more subagent{1}",
+    "target": "하위 에이전트 {0}개 더 보기"
+  },
+  {
+    "source": "Relaunch {0} to finish Screen Recording.",
+    "target": "화면 녹화를 마치려면 {0}을 다시 실행하세요."
+  },
+  {
+    "source": "Error while {0}",
+    "target": "작업 중 오류: {0}"
+  },
+  {
+    "source": "Thinking for {0}s",
+    "target": "{0}초 동안 생각 중"
+  },
+  {
+    "source": "Plan, {0} of {1} steps done",
+    "target": "계획, 전체 {1}단계 중 {0}단계 완료"
+  },
+  {
+    "source": "Show {0} earlier steps",
+    "target": "이전 단계 {0}개 보기"
+  },
+  {
+    "source": "View Diff for {0}",
+    "target": "{0} 변경 사항 보기"
+  },
+  {
+    "source": "Environment paused. Click to resume it and load the {0}.",
+    "target": "환경이 일시 중지되었습니다. {0}을 불러오려면 클릭하여 다시 시작하세요."
+  },
+  {
+    "source": "View {0} {1}",
+    "target": "{0} {1} 보기"
+  },
+  {
+    "source": "User uploaded media {0}",
+    "target": "사용자가 업로드한 미디어 {0}"
+  },
+  {
+    "source": "Send all ({0})",
+    "target": "모두 보내기 ({0})"
+  },
+  {
+    "source": "Skip ({0}), Skip All ({1})",
+    "target": "건너뛰기 ({0}), 모두 건너뛰기 ({1})"
+  },
+  {
+    "source": "Cancel Questionnaire and Stop the Agent ({0})",
+    "target": "질문지 취소·에이전트 중지 ({0})"
+  },
+  {
+    "source": "Using browser · {0}",
+    "target": "브라우저 사용 중 · {0}"
+  },
+  {
+    "source": "Cost summary: {0}",
+    "target": "비용 요약: {0}"
+  },
+  {
+    "source": "Open Subagent: {0}",
+    "target": "하위 에이전트 열기: {0}"
+  },
+  {
+    "source": "Install {0}",
+    "target": "{0} 설치"
+  },
+  {
+    "source": "Review permissions for {0}",
+    "target": "{0} 권한 검토"
+  },
+  {
+    "source": "Set up {0}",
+    "target": "{0} 설정"
+  },
+  {
+    "source": "On top of those defaults, {0} requests the access below.",
+    "target": "기본 권한 외에 {0}에서 아래 접근 권한을 요청합니다."
+  },
+  {
+    "source": "Install folder \"{0}\" is already in use",
+    "target": "설치 폴더 \"{0}\"을 이미 사용 중입니다"
+  },
+  {
+    "source": "Review {0} before installing",
+    "target": "설치 전에 {0} 검토"
+  },
+  {
+    "source": "Configure {0}",
+    "target": "{0} 설정"
+  },
+  {
+    "source": "The {0} MCP server requires configuration parameters before it can be started.",
+    "target": "{0} MCP 서버를 시작하려면 구성 값을 입력해야 합니다."
+  },
+  {
+    "source": "Sign in to {0}",
+    "target": "{0}에 로그인"
+  },
+  {
+    "source": "Loading {0}...",
+    "target": "{0} 불러오는 중..."
+  },
+  {
+    "source": "No {0} found for",
+    "target": "{0}을 찾지 못했습니다. 대상:"
+  },
+  {
+    "source": "Fix with Agent: {0}",
+    "target": "에이전트로 수정: {0}"
+  },
+  {
+    "source": "Configure {0}, values missing",
+    "target": "{0} 설정, 누락된 값 있음"
+  },
+  {
+    "source": "More actions for {0}",
+    "target": "{0} 추가 작업"
+  },
+  {
+    "source": "Account this MCP server uses: {0}",
+    "target": "이 MCP 서버가 사용하는 계정: {0}"
+  },
+  {
+    "source": "Reconnect {0}",
+    "target": "{0} 다시 연결"
+  },
+  {
+    "source": "Disconnect {0}",
+    "target": "{0} 연결 해제"
+  },
+  {
+    "source": "Unnamed Agent {0}",
+    "target": "이름 없는 에이전트 {0}"
+  },
+  {
+    "source": "Rule {0}",
+    "target": "규칙 {0}"
+  },
+  {
+    "source": "Automation {0}",
+    "target": "자동화 {0}"
+  },
+  {
+    "source": "UI Plugin {0}",
+    "target": "UI 플러그인 {0}"
+  },
+  {
+    "source": "Apply {0}",
+    "target": "{0} 적용"
+  },
+  {
+    "source": "Applied {0}",
+    "target": "{0} 적용됨"
+  },
+  {
+    "source": "{0}, setup required",
+    "target": "{0}, 설정 필요"
+  },
+  {
+    "source": "Enable Word Wrap{0}",
+    "target": "자동 줄바꿈 켜기{0}"
+  },
+  {
+    "source": "Disable Word Wrap{0}",
+    "target": "자동 줄바꿈 끄기{0}"
+  },
+  {
+    "source": "Toggle Word Wrap{0}",
+    "target": "자동 줄바꿈 전환{0}"
+  },
+  {
+    "source": "Preview unavailable — {0}",
+    "target": "미리보기 불가 — {0}"
+  },
+  {
+    "source": "Close {0}",
+    "target": "{0} 닫기"
+  },
+  {
+    "source": "Message from {0}",
+    "target": "{0}의 메시지"
+  },
+  {
+    "source": "App view for {0}",
+    "target": "{0} 앱 화면"
+  },
+  {
+    "source": "Open URL in system browser: {0}",
+    "target": "시스템 브라우저에서 URL 열기: {0}"
+  },
+  {
+    "source": "Waiting for command completion (up to {0} seconds)",
+    "target": "명령 완료 대기 중 (최대 {0}초)"
+  },
+  {
+    "source": "Chunk {0}",
+    "target": "구간 {0}"
+  },
+  {
+    "source": "Typed '{0}' in Browser",
+    "target": "브라우저에 '{0}' 입력 완료"
+  },
+  {
+    "source": "Typing '{0}' in Browser",
+    "target": "브라우저에 '{0}' 입력 중"
+  },
+  {
+    "source": "Checkpoint #{0}",
+    "target": "체크포인트 #{0}"
+  },
+  {
+    "source": "(Steps {0}–{1})",
+    "target": "(단계 {0}~{1})"
+  },
+  {
+    "source": "Move to Group: {0}",
+    "target": "그룹으로 이동: {0}"
+  },
+  {
+    "source": "New {0}...",
+    "target": "새 {0}..."
+  },
+  {
+    "source": "Remove from {0}",
+    "target": "{0}에서 제거"
+  },
+  {
+    "source": "Move to {0}",
+    "target": "{0}으로 이동"
+  },
+  {
+    "source": "Pin Entire {0}",
+    "target": "전체 {0} 고정"
+  },
+  {
+    "source": "Unpin {0}",
+    "target": "{0} 고정 해제"
+  },
+  {
+    "source": "Forked from {0}",
+    "target": "분기한 원본: {0}"
+  },
+  {
+    "source": "Select project, current: {0}{1}",
+    "target": "프로젝트 선택, 현재: {0}{1}",
+    "formats": {
+      "0": "ui-default",
+      "1": "ui-default"
+    }
+  },
+  {
+    "source": "({0} {1} cloned before the failure)",
+    "target": "(실패 전 {0} {1}개 복제됨)"
+  },
+  {
+    "source": "Remove context from {0}",
+    "target": "{0}에서 참고 자료 제거"
+  },
+  {
+    "source": "Thought for {0}s",
+    "target": "생각한 시간 {0}초"
+  },
+  {
+    "source": "Question {0} of {1}",
+    "target": "질문 {0}/{1}"
+  },
+  {
+    "source": "Compare responses from {0} models side-by-side to find the best result.",
+    "target": "{0}개 모델의 응답을 나란히 비교하여 가장 나은 결과를 고릅니다."
+  },
+  {
+    "source": "No connectors match “{0}”",
+    "target": "“{0}”와 일치하는 연결 서비스 없음"
+  },
+  {
+    "source": "+{0} more (Show all)",
+    "target": "+{0}개 더 있음 (모두 보기)"
+  },
+  {
+    "source": "Failed to save settings: {0}",
+    "target": "설정을 저장하지 못했습니다: {0}"
+  },
+  {
+    "source": "Agent permissions preset selector, current: {0}",
+    "target": "에이전트 권한 기본 설정 선택, 현재: {0}",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "Agent permissions preset: {0}, {1}",
+    "target": "에이전트 권한 기본 설정: {0}, {1}",
+    "formats": {
+      "0": "ui",
+      "1": "ui"
+    }
+  },
+  {
+    "source": "{0}. Starting in local workspace.",
+    "target": "{0}. 로컬 작업 공간에서 시작합니다."
+  },
+  {
+    "source": "Using default {0} name",
+    "target": "기본 {0} 이름 사용"
+  },
+  {
+    "source": "Failed to create {0}",
+    "target": "{0}을 만들지 못했습니다"
+  },
+  {
+    "source": "Detached at {0}",
+    "target": "분리된 체크아웃: {0}"
+  },
+  {
+    "source": "Select model, current: {0}",
+    "target": "모델 선택, 현재: {0}",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "System default ({0})",
+    "target": "시스템 기본값 ({0})"
+  },
+  {
+    "source": "{0}. Switch microphone.",
+    "target": "{0}. 마이크 전환."
+  },
+  {
+    "source": "{0}. Switch mic",
+    "target": "{0}. 마이크 전환"
+  },
+  {
+    "source": "Voice Speed, {0}",
+    "target": "음성 속도, {0}"
+  },
+  {
+    "source": "Voice speed, {0}",
+    "target": "음성 속도, {0}"
+  },
+  {
+    "source": "View {0}",
+    "target": "{0} 보기"
+  },
+  {
+    "source": "Send now: {0}",
+    "target": "지금 보내기: {0}"
+  },
+  {
+    "source": "Retrying transcription (attempt {0})…",
+    "target": "받아쓰기 재시도 중 ({0}번째)…"
+  },
+  {
+    "source": "Welcome to {0}!",
+    "target": "{0}에 오신 것을 환영합니다!"
+  },
+  {
+    "source": "Select {0} Theme",
+    "target": "{0} 테마 선택"
+  },
+  {
+    "source": "Add bundle {0}",
+    "target": "{0} 묶음 추가"
+  },
+  {
+    "source": "Adding plugins from {0}",
+    "target": "{0}의 플러그인 추가 중"
+  },
+  {
+    "source": "These plugins in {0} may have looser code review. Review their contents before adding the bundle.",
+    "target": "{0}의 플러그인은 코드 검토 기준이 다를 수 있습니다. 묶음을 추가하기 전에 내용을 검토하세요."
+  },
+  {
+    "source": "This plugin in {0} may have looser code review. Review its contents before adding the bundle.",
+    "target": "{0}의 플러그인은 코드 검토 기준이 다를 수 있습니다. 묶음을 추가하기 전에 내용을 검토하세요."
+  },
+  {
+    "source": "Failed to start \"{0}\".",
+    "target": "\"{0}\"을 시작하지 못했습니다."
+  },
+  {
+    "source": "Started \"{0}\".",
+    "target": "\"{0}\"을 시작했습니다."
+  },
+  {
+    "source": "Enabled \"{0}\".",
+    "target": "\"{0}\"을 켰습니다."
+  },
+  {
+    "source": "Agents created by this {0} run in a dedicated {1} with its own permissions. You can change the permissions in the {2} settings page.",
+    "target": "이 {0}에서 만든 에이전트는 자체 권한이 있는 별도의 {1}에서 실행됩니다. {2} 설정 페이지에서 권한을 바꿀 수 있습니다."
+  },
+  {
+    "source": "Restarted \"{0}\".",
+    "target": "\"{0}\"을 다시 시작했습니다."
+  },
+  {
+    "source": "Failed to update \"{0}\"",
+    "target": "\"{0}\"을 업데이트하지 못했습니다"
+  },
+  {
+    "source": "Failed to delete \"{0}\"",
+    "target": "\"{0}\"을 삭제하지 못했습니다"
+  },
+  {
+    "source": "Deleted \"{0}\".",
+    "target": "\"{0}\"을 삭제했습니다."
+  },
+  {
+    "source": "Run {0} now",
+    "target": "지금 {0} 실행"
+  },
+  {
+    "source": "Enable {0}",
+    "target": "{0} 켜기"
+  },
+  {
+    "source": "No MCP servers found for \"{0}\"",
+    "target": "\"{0}\"와 일치하는 MCP 서버 없음"
+  },
+  {
+    "source": "See more {0}",
+    "target": "{0} 더 보기"
+  },
+  {
+    "source": "See {0} more",
+    "target": "{0}개 더 보기"
+  },
+  {
+    "source": "See {0} more {1}",
+    "target": "{1} {0}개 더 보기"
+  },
+  {
+    "source": "Filter skills and rules: {0}",
+    "target": "스킬·규칙 필터: {0}"
+  },
+  {
+    "source": "Search for \"{0}\" in the Marketplace",
+    "target": "마켓에서 \"{0}\" 검색"
+  },
+  {
+    "source": "No plugins found for \"{0}\".",
+    "target": "\"{0}\"와 일치하는 플러그인을 찾지 못했습니다."
+  },
+  {
+    "source": "Add {0}",
+    "target": "{0} 추가"
+  },
+  {
+    "source": "Adding {0}",
+    "target": "{0} 추가 중"
+  },
+  {
+    "source": "Details for {0}",
+    "target": "{0} 세부 정보"
+  },
+  {
+    "source": "Plugins in {0}",
+    "target": "{0}의 플러그인"
+  },
+  {
+    "source": "See less in {0}",
+    "target": "{0} 접기"
+  },
+  {
+    "source": "See more in {0}",
+    "target": "{0} 더 보기"
+  },
+  {
+    "source": "Opens the New Conversation screen for this {0}",
+    "target": "이 {0}의 새 대화 화면을 엽니다"
+  },
+  {
+    "source": "Delete side question: {0}",
+    "target": "추가 질문 삭제: {0}"
+  },
+  {
+    "source": "You have {0} conversations in progress. Updating will cancel them and you'll need to manually restart them.",
+    "target": "진행 중인 대화가 {0}개 있습니다. 업데이트하면 취소되며 직접 다시 시작해야 합니다."
+  },
+  {
+    "source": "You have {0} conversations in progress. Updating will interrupt them, and they will automatically resume once the update completes.",
+    "target": "진행 중인 대화가 {0}개 있습니다. 업데이트하면 중단되지만 완료 후 자동으로 이어서 진행합니다."
+  },
+  {
+    "source": "Switch environment ({0})",
+    "target": "환경 전환 ({0})"
+  },
+  {
+    "source": "{0}, showing {1} of {2}",
+    "target": "{0}, {2}개 중 {1}개 표시"
+  },
+  {
+    "source": "Turn {0}",
+    "target": "대화 턴 {0}"
+  },
+  {
+    "source": "Go to turn {0} of {1}",
+    "target": "대화 턴으로 이동 {0}/{1}"
+  },
+  {
+    "source": "Turn {0} of {1}",
+    "target": "대화 턴 {0}/{1}"
+  },
+  {
+    "source": "Select model with {0}",
+    "target": "{0}로 모델 선택"
+  },
+  {
+    "source": "More options for {0}",
+    "target": "{0} 추가 옵션"
+  },
+  {
+    "source": "Show {0}",
+    "target": "{0} 표시"
+  },
+  {
+    "source": "Failed to archive {0}",
+    "target": "{0}을 보관하지 못했습니다"
+  },
+  {
+    "source": "Failed to delete {0}",
+    "target": "{0}을 삭제하지 못했습니다"
+  },
+  {
+    "source": "Move this conversation to \"{0}\"?",
+    "target": "이 대화를 \"{0}\"으로 옮길까요?"
+  },
+  {
+    "source": "Remove this conversation from its {0}?",
+    "target": "이 대화를 {0}에서 제거할까요?"
+  },
+  {
+    "source": "{0}. Show in {1}",
+    "target": "{0}. {1}에 표시"
+  },
+  {
+    "source": "Edit side question title: {0}",
+    "target": "추가 질문 제목 수정: {0}"
+  },
+  {
+    "source": "Search Google for \"{0}\"",
+    "target": "구글에서 \"{0}\" 검색"
+  },
+  {
+    "source": "Waiting for your input{0}",
+    "target": "입력 대기 중{0}"
+  },
+  {
+    "source": "Quoted \"@self\" on \"{0}\" compares against the literal string \"@self\"; use unquoted self (e.g. {1} == self or self in {2}), is_self({3}), or matches_principal({4}, \"@self\")",
+    "target": "\"{0}\"의 \"@self\"는 문자열 그대로 비교됩니다. 따옴표 없는 self를 사용하세요 (예: {1} == self, self in {2}, is_self({3}), matches_principal({4}, \"@self\"))"
+  },
+  {
+    "source": "Expression only constrains non-indexed fields; click a Target chip below or add a positive \"&&\" match on {0}",
+    "target": "색인되지 않은 필드만 제한하는 표현식입니다. 아래 대상 버튼을 선택하거나 {0}에 긍정 \"&&\" 조건을 추가하세요"
+  },
+  {
+    "source": "Substring or regex match on \"{0}\" cannot be indexed up front; use exact \"==\", \"in [...]\", or prefix matching, or add a positive \"&&\" anchor on {1}",
+    "target": "\"{0}\"의 부분 문자열·정규식 조건은 미리 색인할 수 없습니다. \"==\", \"in [...]\", 접두사 비교를 사용하거나 {1}에 긍정 \"&&\" 조건을 추가하세요"
+  },
+  {
+    "source": "is_watching_user({0}) cannot be indexed up front because watching_user is bound at runtime; {1}specify an explicit user or mdb/ group on {2}",
+    "target": "watching_user는 실행 시점에 정해지므로 is_watching_user({0})는 미리 색인할 수 없습니다. {1}{2}에 사용자나 mdb/ 그룹을 명시하세요"
+  },
+  {
+    "source": "Range or zero comparison on \"{0}\" cannot extract an exact index key; use \"==\" or \"in [...]\" with a positive value, or add a positive \"&&\" anchor on {1}",
+    "target": "\"{0}\"의 범위·0 비교에서는 정확한 색인 키를 얻을 수 없습니다. 양수 값의 \"==\" 또는 \"in [...]\"를 사용하거나 {1}에 긍정 \"&&\" 조건을 추가하세요"
+  },
+  {
+    "source": "Negated condition on \"{0}\" (\"!=\" or \"!\") cannot be indexed up front; add a positive \"&&\" anchor on {1}",
+    "target": "\"{0}\"의 부정 조건(\"!=\", \"!\")은 미리 색인할 수 없습니다. {1}에 긍정 \"&&\" 조건을 추가하세요"
+  },
+  {
+    "source": "\"{0}\" does not support standalone self matching; constrain {1}",
+    "target": "\"{0}\"은 단독 self 비교를 지원하지 않습니다. {1}의 조건을 정하세요"
+  },
+  {
+    "source": "{0} CEL values",
+    "target": "{0} CEL 값"
+  },
+  {
+    "source": "{0} requires {1}.",
+    "target": "{0}에 {1}이 필요합니다."
+  },
+  {
+    "source": "{0} (excluded by current filter)",
+    "target": "{0} (현재 필터에서 제외됨)"
+  },
+  {
+    "source": "{0} (incompatible with current filter)",
+    "target": "{0} (현재 필터와 호환되지 않음)"
+  },
+  {
+    "source": "All {0}",
+    "target": "모든 {0}"
+  },
+  {
+    "source": "Connect an account for {0} so the agent can run automations.",
+    "target": "자동화를 실행할 수 있도록 {0} 계정을 연결하세요."
+  },
+  {
+    "source": "See {0}: {1}",
+    "target": "{0} 보기: {1}"
+  },
+  {
+    "source": "Failed to save \"{0}\"",
+    "target": "\"{0}\"을 저장하지 못했습니다"
+  },
+  {
+    "source": "Running for {0}",
+    "target": "실행 시간 {0}",
+    "formats": {
+      "0": "duration"
+    }
+  },
+  {
+    "source": "Restart {0}",
+    "target": "{0} 다시 시작"
+  },
+  {
+    "source": "Resume {0}",
+    "target": "{0} 이어서 실행"
+  },
+  {
+    "source": "Pause {0}",
+    "target": "{0} 일시 중지"
+  },
+  {
+    "source": "Enter {0} name...",
+    "target": "{0} 이름 입력..."
+  },
+  {
+    "source": "Created automation \"{0}\".",
+    "target": "자동화 \"{0}\"을 만들었습니다."
+  },
+  {
+    "source": "Step {0} of {1}",
+    "target": "단계 {0}/{1}"
+  },
+  {
+    "source": "Line {0}",
+    "target": "줄 {0}"
+  },
+  {
+    "source": "Bar {0}",
+    "target": "막대 {0}"
+  },
+  {
+    "source": "Endpoint {0} not implemented",
+    "target": "{0} 연결 지점이 구현되지 않았습니다"
+  },
+  {
+    "source": "from {0}",
+    "target": "제공: {0}"
+  },
+  {
+    "source": "Low contrast ratio ({0}:1). Text may be hard to read.",
+    "target": "낮은 명암비({0}:1). 글자가 잘 보이지 않을 수 있습니다."
+  },
+  {
+    "source": "Failed to evict annotation index for page {0}",
+    "target": "{0}페이지의 주석 색인을 비우지 못했습니다"
+  },
+  {
+    "source": "Failed to load page {0}: {1}",
+    "target": "{0}페이지를 불러오지 못했습니다: {1}"
+  },
+  {
+    "source": "Multiple search matches near page {0}",
+    "target": "{0}페이지 근처에 검색 결과가 여러 개 있습니다"
+  },
+  {
+    "source": "Multiple markers near page {0}",
+    "target": "{0}페이지 근처에 표시가 여러 개 있습니다"
+  },
+  {
+    "source": "Comment on page {0}",
+    "target": "{0}페이지의 댓글"
+  },
+  {
+    "source": "Search match on page {0}",
+    "target": "{0}페이지의 검색 결과"
+  },
+  {
+    "source": "{0} annotation on page {1}",
+    "target": "{1}페이지의 {0} 주석"
+  },
+  {
+    "source": "Bounding box on page {0}",
+    "target": "{0}페이지의 경계 상자"
+  },
+  {
+    "source": "Scroll to: {0} on page {1}",
+    "target": "{1}페이지의 {0}으로 스크롤"
+  },
+  {
+    "source": "Page {0} failed to load",
+    "target": "{0}페이지를 불러오지 못했습니다"
+  },
+  {
+    "source": "Go to page {0}",
+    "target": "{0}페이지로 이동"
+  },
+  {
+    "source": "{0}, from {1}",
+    "target": "{0}, 제공: {1}"
+  },
+  {
+    "source": "Connect GitHub: {0}",
+    "target": "깃허브 연결: {0}"
+  },
+  {
+    "source": "{0}: Connect GitHub",
+    "target": "{0}: 깃허브 연결"
+  },
+  {
+    "source": "Committed to {0}.",
+    "target": "{0}에 커밋했습니다."
+  },
+  {
+    "source": "{0}. This commit is already pushed; amending will require a force push.",
+    "target": "{0}. 이미 푸시한 커밋이므로 수정하려면 강제 푸시가 필요합니다."
+  },
+  {
+    "source": "Publish {0} to origin",
+    "target": "{0}을 원격 저장소에 게시"
+  },
+  {
+    "source": "Push {0} commit{1} to {2}",
+    "target": "커밋 {0}개를 {2}에 푸시"
+  },
+  {
+    "source": "Published {0} to origin.",
+    "target": "{0}을 원격 저장소에 게시했습니다."
+  },
+  {
+    "source": "Pushed to {0}.",
+    "target": "{0}에 푸시했습니다."
+  },
+  {
+    "source": "Pushed {0} commit{1} to {2}.",
+    "target": "커밋 {0}개를 {2}에 푸시했습니다."
+  },
+  {
+    "source": "All changes since {0}",
+    "target": "{0} 이후의 모든 변경 사항"
+  },
+  {
+    "source": "Third-party quota reached. Please switch to Gemini models or upgrade your subscription to increase your limits. Resets in {0}.",
+    "target": "외부 모델 사용 한도를 소진했습니다. 제미나이 모델을 사용하거나 구독을 업그레이드하면 한도를 늘릴 수 있습니다. {0} 후에 갱신됩니다.",
+    "formats": {
+      "0": "duration"
+    }
+  },
+  {
+    "source": "Your plan's baseline quota will refresh on {0}. To continue using this model now, enable AI Credit overages.",
+    "target": "요금제의 기본 한도는 {0}에 갱신됩니다. 지금 계속 사용하려면 AI 크레딧 초과 사용을 켜야 합니다."
+  },
+  {
+    "source": "Error {0}",
+    "target": "오류 {0}",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "Conversation: {0}",
+    "target": "대화: {0}"
+  },
+  {
+    "source": "{0} ago",
+    "target": "{0} 전",
+    "formats": {
+      "0": "duration"
+    }
+  },
+  {
+    "source": "{0} steps. Show plan",
+    "target": "{0}단계. 계획 보기"
+  },
+  {
+    "source": "{0} steps",
+    "target": "{0}단계"
+  },
+  {
+    "source": "Welcome back, {0}. Where should we pick up?",
+    "target": "반갑습니다, {0}님. 어떤 작업을 이어갈까요?"
+  },
+  {
+    "source": "Hey {0}, what should we build today?",
+    "target": "{0}님, 오늘은 무엇을 만들어 볼까요?"
+  },
+  {
+    "source": "Good to see you, {0}. What's next?",
+    "target": "반갑습니다, {0}님. 다음에는 무엇을 할까요?"
+  },
+  {
+    "source": "Where the agent runs, current: {0} ({1})",
+    "target": "에이전트 실행 위치, 현재: {0} ({1})",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "Where the agent runs, current: {0}",
+    "target": "에이전트 실행 위치, 현재: {0}",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "{0} wants to connect to a {1}",
+    "target": "{0}에서 {1} 기기에 연결하려고 합니다"
+  },
+  {
+    "source": "The WSL distro \"{0}\" is no longer installed.",
+    "target": "WSL 배포판 \"{0}\"이 더 이상 설치되어 있지 않습니다."
+  },
+  {
+    "source": "{0} can't be the SSH config file",
+    "target": "{0}은 SSH 구성 파일로 사용할 수 없습니다"
+  },
+  {
+    "source": "{0} still runs Antigravity server {1}.",
+    "target": "{0}에서 안티그래비티 서버 {1}을 아직 실행 중입니다."
+  },
+  {
+    "source": "Stop the Antigravity server on {0}?",
+    "target": "{0}의 안티그래비티 서버를 중지할까요?"
+  },
+  {
+    "source": "Not connected to {0}",
+    "target": "{0}에 연결되어 있지 않습니다"
+  },
+  {
+    "source": "Allow {0} to use your microphone?",
+    "target": "{0}의 마이크 사용을 허용할까요?"
+  },
+  {
+    "source": "The page in this window comes from {0}. If you allow it, that host can use this computer's microphone for voice whenever one of its windows is open. Antigravity asks again after you quit it.",
+    "target": "이 창의 페이지는 {0}에서 제공됩니다. 허용하면 해당 호스트의 창이 하나라도 열려 있는 동안 이 컴퓨터의 마이크를 음성 기능에 사용할 수 있습니다. 앱을 종료한 뒤에는 안티그래비티가 다시 요청합니다."
+  },
+  {
+    "source": "Sign in to your organization for {0}?",
+    "target": "{0}에서 조직 계정으로 로그인할까요?"
+  },
+  {
+    "source": "Continue only if you just chose to sign in with your organization in this window. {0} will get access to your organization's Google Cloud account.\nWorkforce pool: {1}  Provider: {2}",
+    "target": "이 창에서 조직 계정 로그인을 직접 선택한 경우에만 계속하세요. {0}에서 조직의 구글 클라우드 계정에 접근할 수 있게 됩니다.\n인력 풀: {1}  제공자: {2}"
+  },
+  {
+    "source": "Continue only if you just chose to sign in with your organization in this window. {0} will get access to your organization's Google Cloud account.\nIdentity provider: {1}",
+    "target": "이 창에서 조직 계정 로그인을 직접 선택한 경우에만 계속하세요. {0}에서 조직의 구글 클라우드 계정에 접근할 수 있게 됩니다.\n인증 제공자: {1}"
+  },
+  {
+    "source": "Finish this sign-in on {0}?",
+    "target": "{0}에서 이 로그인을 마칠까요?"
+  },
+  {
+    "source": "Continue only if you just chose to sign in from the {0} window. Your browser opens the sign-in page; once you sign in, {1} gets access to that account.\nSign-in page: {2}",
+    "target": "{0} 창에서 로그인을 직접 선택한 경우에만 계속하세요. 브라우저가 로그인 페이지를 열며 로그인 후 {1}에서 해당 계정에 접근할 수 있게 됩니다.\n로그인 페이지: {2}"
+  },
+  {
+    "source": "This window's Antigravity server runs on {0}, another machine that shares your home directory.",
+    "target": "홈 폴더를 공유하는 다른 컴퓨터 {0}에서 이 창의 안티그래비티 서버를 실행 중입니다."
+  },
+  {
+    "source": "Your Antigravity server runs on {0}, another machine that shares your home directory.",
+    "target": "홈 폴더를 공유하는 다른 컴퓨터 {0}에서 안티그래비티 서버를 실행 중입니다."
+  },
+  {
+    "source": "{0}, another machine that shares your home directory, started your Antigravity server.",
+    "target": "홈 폴더를 공유하는 다른 컴퓨터 {0}에서 안티그래비티 서버를 시작했습니다."
+  },
+  {
+    "source": "{0} reached {1} this time. Cancel and reconnect to try again for {2}, or take over to stop the server on {3}, and its agents, and run it on {4} instead.",
+    "target": "이번 연결에서 {0}이 {1}에 도달했습니다. 취소하고 다시 연결하여 {2}에 재시도하거나, 인계하여 {3}의 서버와 에이전트를 중지하고 {4}에서 실행할 수 있습니다."
+  },
+  {
+    "source": "{0} reached {1}. Take over to stop the server on {2}, and its agents, and run it on {3} instead. To keep it running, connect to {4}.",
+    "target": "{0}이 {1}에 도달했습니다. 인계하면 {2}의 서버와 에이전트를 중지하고 {3}에서 실행합니다. 기존 실행을 유지하려면 {4}에 연결하세요."
+  },
+  {
+    "source": "{0} reached {1}. Take over only if that server no longer runs, for example if {2} was shut down or replaced: if it still runs, both servers would write the same files. To check, connect to {3}.",
+    "target": "{0}이 {1}에 도달했습니다. {2}가 종료되거나 교체되는 등 기존 서버가 더 이상 실행되지 않는 경우에만 인계하세요. 실행 중이라면 두 서버가 같은 파일에 쓰게 됩니다. 실행 상태는 {3}에 연결하여 볼 수 있습니다."
+  },
+  {
+    "source": "{0} is running server {1}; this app is {2}. Restart the server now?",
+    "target": "{0}에서 서버 {1}을 실행 중이며 이 앱의 버전은 {2}입니다. 지금 서버를 다시 시작할까요?"
+  },
+  {
+    "source": "Any {0} still running on it stops. The server starts again with this app's version.",
+    "target": "서버에서 아직 실행 중인 {0} 항목을 중지합니다. 이후 이 앱의 버전으로 서버를 다시 시작합니다."
+  },
+  {
+    "source": "SSH: {0}",
+    "target": "SSH: {0}"
+  }
+]

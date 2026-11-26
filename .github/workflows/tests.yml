@@ -16,5 +16,6 @@ jobs:
           python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: python -m unittest discover -s tests -v
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python tests/run_checks.py

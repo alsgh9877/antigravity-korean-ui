@@ -1,0 +1,107 @@
+{
+  "checked_date_kst": "2026-11-27",
+  "app_version": "2.35.0",
+  "installed_asar_sha256": "d6446d91c88ff6a34083c204d92f52cf6be56080b3bc5fec4ad069fa5ed14bf8",
+  "exact_translations": 3308,
+  "dynamic_patterns": 348,
+  "changed_archive_files": [
+    "dist/menu.js",
+    "dist/preload.js",
+    "dist/updater.js"
+  ],
+  "automated": {
+    "archive_and_installation": {
+      "passed": 15,
+      "total": 15,
+      "includes": "Upgrade from an earlier patch state while retaining the original backup"
+    },
+    "renderer_dom": {
+      "passed": 8,
+      "total": 8
+    },
+    "native_dialog_mocks_and_updater_dispatch": {
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "actual_gui": [
+    {
+      "screen": "home",
+      "passed": true
+    },
+    {
+      "screen": "general",
+      "passed": true
+    },
+    {
+      "screen": "application",
+      "passed": true
+    },
+    {
+      "screen": "appearance",
+      "passed": true
+    },
+    {
+      "screen": "keyboard_shortcuts",
+      "passed": true
+    },
+    {
+      "screen": "notifications",
+      "passed": true
+    },
+    {
+      "screen": "model_settings",
+      "passed": true
+    },
+    {
+      "screen": "browser_settings",
+      "passed": true
+    },
+    {
+      "screen": "model_menu",
+      "passed": true
+    },
+    {
+      "screen": "application_menu",
+      "passed": true
+    },
+    {
+      "screen": "permission_menu",
+      "passed": true
+    }
+  ],
+  "gui_scope": {
+    "base_asar_sha256": "c7f43af2c843bfb132f879d9d30b6f5869f58a6ff1a64c49a0b102bf12751922",
+    "base_build_reconstructed_byte_identically": true,
+    "renderer_preload_unchanged": true,
+    "renderer_preload_sha256": "114dd022f2e80b7f2d0ec590bf253193f8661d89fea5c737f5f409a25c891315",
+    "later_change": "Native dialog optional-argument forwarding only; six mock checks and final App start/permission UI/MCP rechecked."
+  },
+  "final_gui_smoke": {
+    "home": true,
+    "permissions": true,
+    "selected_preset_unchanged": true
+  },
+  "post_install": {
+    "connected": true,
+    "settings_preserved": true,
+    "existing_transcript_read": true
+  },
+  "limits": [
+    "사용자 대화·코드·파일 경로·입력값과 외부 웹페이지는 번역 대상으로 바꾸지 않음",
+    "글꼴 이름·표준 약어·일부 제품명은 원문 식별을 유지",
+    "네이티브 대화상자는 모의 시험, SSH 연결·로그인·결제는 실행하지 않음"
+  ],
+  "public_regression_suite": {
+    "command": "python tests/run_checks.py",
+    "total": 29,
+    "passed": 29,
+    "installed_app_required": false,
+    "account_required": false,
+    "native_fixture": "test-owned source",
+    "python": "3.11.9",
+    "node": "v24.15.0",
+    "jsdom": "31.0.1"
+  },
+  "release_source_matches_installed_asar": true
+}

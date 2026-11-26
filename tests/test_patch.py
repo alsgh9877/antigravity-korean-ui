@@ -26,9 +26,24 @@ function addItemToSubmenu(appMenu, submenuLabel) {
 function setup(menu) { electron_1.Menu.setApplicationMenu(menu); }
 function update(menu) { electron_1.Menu.setApplicationMenu(menu); }
 """,
+        "dist/updater.js": b'''var MenuUpdateStep;
+(function (MenuUpdateStep) {
+MenuUpdateStep["CheckForUpdates"] = "Check for Updates";
+MenuUpdateStep["CheckingForUpdates"] = "Checking for Updates...";
+MenuUpdateStep["DownloadingUpdate"] = "Downloading Update...";
+MenuUpdateStep["RestartToUpdate"] = "Restart to Update";
+})(MenuUpdateStep || (exports.MenuUpdateStep = MenuUpdateStep = {}));
+exports.updateActions = {
+    [MenuUpdateStep.CheckForUpdates]: () => checkForUpdates(true),
+    [MenuUpdateStep.CheckingForUpdates]: undefined,
+    [MenuUpdateStep.DownloadingUpdate]: undefined,
+    [MenuUpdateStep.RestartToUpdate]: () => void quitAndInstall(),
+};
+let installingUpdate = false;
+''',
         "unchanged.txt": "원본 문서 Settings\n".encode("utf-8"),
     }
-    header = {"files": {"package.json": {}, "dist": {"files": {"preload.js": {}, "menu.js": {}}},
+    header = {"files": {"package.json": {}, "dist": {"files": {"preload.js": {}, "menu.js": {}, "updater.js": {}}},
                         "unchanged.txt": {}, "external.bin": {"unpacked": True, "size": 5}}}
     for name, entry in patch.entries(header["files"]):
         if name in files:
@@ -67,11 +82,13 @@ class PatchTests(unittest.TestCase):
     def test_build_changes_only_reviewed_files(self):
         patched, details = patch.build_patch(self.original)
         _, files = patch.read_archive(patched)
-        self.assertEqual(details["translations"], 580)
-        self.assertEqual(set(details["changedFiles"]), {"dist/menu.js", "dist/preload.js"})
+        self.assertGreaterEqual(details["translations"], 3267)
+        self.assertGreaterEqual(details["patterns"], 321)
+        self.assertEqual(set(details["changedFiles"]), {"dist/menu.js", "dist/preload.js", "dist/updater.js"})
         self.assertEqual(files["unchanged.txt"], "원본 문서 Settings\n".encode("utf-8"))
         self.assertIn(patch.MARKER, files["dist/preload.js"])
         self.assertNotIn(b"__KOREAN_TRANSLATIONS__", files["dist/preload.js"])
+        self.assertNotIn(b"__KOREAN_PATTERNS__", files["dist/preload.js"])
 
     def test_damaged_archive_is_rejected(self):
         damaged = bytearray(self.original)
@@ -106,6 +123,24 @@ class PatchTests(unittest.TestCase):
         self.guard.side_effect = ValueError("Close Antigravity")
         with self.assertRaisesRegex(ValueError, "Close Antigravity"):
             self.manager.install()
+        self.assertEqual(self.archive.read_bytes(), self.original)
+
+    def test_upgrade_from_previous_patch_keeps_original_backup(self):
+        self.manager.prepare()
+        header, legacy_files = patch.read_archive(self.original)
+        legacy_files['dist/preload.js'] += b'\nwindow.__antigravityKoreanUI = true; // previous patch\n'
+        legacy = patch.write_archive(header, legacy_files)
+        previous_manifest = json.loads(self.manager.manifest.read_text('utf-8'))
+        previous_manifest['patchedSHA256'] = patch.digest(legacy)
+        self.manager.manifest.write_text(json.dumps(previous_manifest), encoding='utf-8')
+        self.archive.write_bytes(legacy)
+        result = self.manager.prepare()
+        self.assertEqual(result['expectedInstalledSHA256'], patch.digest(legacy))
+        self.assertNotEqual(result['patchedSHA256'], patch.digest(legacy))
+        self.assertEqual(self.manager.backup.read_bytes(), self.original)
+        self.assertEqual(self.manager.install()['status'], 'installed')
+        self.assertEqual(self.archive.read_bytes(), self.manager.prepared.read_bytes())
+        self.assertEqual(self.manager.restore()['status'], 'restored')
         self.assertEqual(self.archive.read_bytes(), self.original)
 
     def test_changed_target_is_preserved(self):
@@ -160,7 +195,7 @@ class PatchTests(unittest.TestCase):
     def test_generated_javascript_syntax(self):
         prepared, _ = patch.build_patch(self.original)
         _, files = patch.read_archive(prepared)
-        for name in ("dist/menu.js", "dist/preload.js"):
+        for name in ("dist/menu.js", "dist/preload.js", "dist/updater.js"):
             target = self.root / Path(name).name
             target.write_bytes(files[name])
             result = subprocess.run(["node", "--check", str(target)], capture_output=True, text=True)

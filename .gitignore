@@ -1,5 +1,7 @@
 .patch-state/
 .test-work/
+.release-work/
+node_modules/
 __pycache__/
 *.pyc
 *.asar

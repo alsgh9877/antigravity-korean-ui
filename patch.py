@@ -15,6 +15,34 @@ VERSION = "2.35.0"
 ORIGINAL_SHA256 = "99ff7f6cf1219f46c8437df65ca866e384836b5230adba8efd91b3152f823e15"
 ROOT = Path(__file__).resolve().parent
 MARKER = b"__antigravityKoreanUI"
+NATIVE_DIALOG_HOOK = """
+function koreanDialogOptions(options) {
+    if (!options || typeof options !== 'object') return options;
+    const localized = {...options};
+    for (const key of ['title', 'message', 'detail', 'buttonLabel']) {
+        if (typeof localized[key] === 'string') localized[key] = koreanNativeTranslate(localized[key]);
+    }
+    if (Array.isArray(localized.buttons)) localized.buttons = localized.buttons.map(text => typeof text === 'string' ? koreanNativeTranslate(text) : text);
+    if (Array.isArray(localized.filters)) localized.filters = localized.filters.map(filter => ({...filter, name: typeof filter.name === 'string' ? koreanNativeTranslate(filter.name) : filter.name}));
+    return localized;
+}
+if (electron_1.dialog) {
+    for (const method of ['showMessageBox', 'showMessageBoxSync', 'showOpenDialog', 'showOpenDialogSync', 'showSaveDialog', 'showSaveDialogSync']) {
+        const original = electron_1.dialog[method];
+        if (typeof original !== 'function') continue;
+        electron_1.dialog[method] = function(...args) {
+            const hasWindow = typeof electron_1.BrowserWindow === 'function' && args[0] instanceof electron_1.BrowserWindow;
+            const index = hasWindow || (args.length > 1 && args[1] && typeof args[1] === 'object') ? 1 : 0;
+            if (index < args.length) args[index] = koreanDialogOptions(args[index]);
+            return original.apply(this, args);
+        };
+    }
+    const originalErrorBox = electron_1.dialog.showErrorBox;
+    if (typeof originalErrorBox === 'function') electron_1.dialog.showErrorBox = function(title, content) {
+        return originalErrorBox.call(this, koreanNativeTranslate(title), koreanNativeTranslate(content));
+    };
+}
+"""
 
 
 def digest(data):
@@ -97,10 +125,22 @@ def build_patch(original, source_dir=ROOT):
     dictionary = json.loads((source_dir / "locales/ko-KR.json").read_text("utf-8"))
     if not all(isinstance(k, str) and isinstance(v, str) for k, v in dictionary.items()):
         raise ValueError("Translation keys and values must be strings")
+    patterns = json.loads((source_dir / "locales/ko-KR.patterns.json").read_text("utf-8"))
+    if not isinstance(patterns, list) or any(
+            not isinstance(p, dict) or not isinstance(p.get("source"), str)
+            or not isinstance(p.get("target"), str) for p in patterns):
+        raise ValueError("Translation patterns must contain string source and target fields")
     template = (source_dir / "ui-ko.js").read_text("utf-8")
     if template.count("__KOREAN_TRANSLATIONS__") != 1:
         raise ValueError("UI translation placeholder is missing or duplicated")
+    if template.count("__KOREAN_PATTERNS__") != 1:
+        raise ValueError("UI pattern placeholder is missing or duplicated")
+    if template.count("__KOREAN_TRANSLATOR_CORE__") != 1:
+        raise ValueError("UI translator placeholder is missing or duplicated")
+    core = (source_dir / "translation-core.js").read_text("utf-8")
     ui_source = template.replace("__KOREAN_TRANSLATIONS__", json.dumps(dictionary, ensure_ascii=False))
+    ui_source = ui_source.replace("__KOREAN_PATTERNS__", json.dumps(patterns, ensure_ascii=False))
+    ui_source = ui_source.replace("__KOREAN_TRANSLATOR_CORE__", core)
     files = dict(original_files)
     files["dist/preload.js"] += ("\n" + ui_source).encode("utf-8")
     menu = files["dist/menu.js"].decode("utf-8")
@@ -115,7 +155,10 @@ def build_patch(original, source_dir=ROOT):
         "Reload", "Force Reload", "Quit", "Exit", "Undo", "Redo", "Cut", "Copy", "Paste",
         "Select All", "Docs", "Connect to WSL", "Reopen Locally",
     )
-    labels = {key: dictionary[key] for key in menu_words}
+    for key in menu_words:
+        if key not in dictionary:
+            raise ValueError(f"Missing required native menu translation: {key}")
+    labels = dictionary
     menu = menu.replace(view_lookup, "(item.label === 'View' || item.label === koreanMenuLabels.View)")
     menu = menu.replace(submenu_lookup, "(item.label === submenuLabel || item.label === koreanMenuLabels[submenuLabel])")
     menu = menu.replace(menu_set, "localizeNativeMenu(menu);\n    " + menu_set)
@@ -130,12 +173,23 @@ function localizeNativeMenu(menu) {
 }
 """
     files["dist/menu.js"] = menu.encode("utf-8")
+    files["dist/menu.js"] += ("\n" + core + "\nconst koreanNativeTranslate = createKoreanTranslator(koreanMenuLabels, " + json.dumps(patterns, ensure_ascii=False) + ");\n" + NATIVE_DIALOG_HOOK).encode("utf-8")
+    updater = files["dist/updater.js"].decode("utf-8")
+    for name, english in (("CheckForUpdates", "Check for Updates"),
+                          ("CheckingForUpdates", "Checking for Updates..."),
+                          ("DownloadingUpdate", "Downloading Update..."),
+                          ("RestartToUpdate", "Restart to Update")):
+        original_line = f'MenuUpdateStep["{name}"] = "{english}";'
+        if updater.count(original_line) != 1:
+            raise ValueError("The native updater menu differs from the reviewed version")
+        updater = updater.replace(original_line, f'MenuUpdateStep["{name}"] = ' + json.dumps(dictionary[english], ensure_ascii=False) + ';')
+    files["dist/updater.js"] = updater.encode("utf-8")
     patched = write_archive(header, files)
     _, verified = read_archive(patched)
     changed = [name for name, data in verified.items() if data != original_files[name]]
-    if set(changed) != {"dist/menu.js", "dist/preload.js"}:
+    if set(changed) != {"dist/menu.js", "dist/preload.js", "dist/updater.js"}:
         raise ValueError(f"Unexpected changed files: {changed}")
-    return patched, {"translations": len(dictionary), "verifiedFiles": len(verified), "changedFiles": changed}
+    return patched, {"translations": len(dictionary), "patterns": len(patterns), "verifiedFiles": len(verified), "changedFiles": changed}
 
 
 def atomic_write(path, data):

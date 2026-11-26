@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 — 2026-11-27
+
+- Expanded to 3,308 exact translations and 348 dynamic patterns.
+- Translated permissions, model names and reasoning levels, status badges,
+  settings, browser controls, plugin management, errors and accessibility text.
+- Shared translation core for the renderer and native dialogs; preserved values,
+  paths, callback results and updater action dispatch.
+- Prevented repeated translation of already localized text and attributes.
+- Added a previous-version upgrade regression test that preserves the original
+  backup and allows a byte-identical restore.
+- Reproducible public suite: 15 archive/install/upgrade checks, 8 DOM checks and
+  6 mocked native checks. GitHub Actions runs the same suite without a live app.
+- Inspected 11 screens in the installed App 2.35.0.
+
 ## 0.1.0 — 2026-11-26
 
 - Korean catalog with 580 UI entries and selected dynamic message patterns

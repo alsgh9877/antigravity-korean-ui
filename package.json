@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-korean-ui-checks",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Development-only checks for the Korean UI patch",
+  "scripts": {
+    "test": "python tests/run_checks.py"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1"
+  }
+}
