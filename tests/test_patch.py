@@ -1,0 +1,171 @@
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch as mock_patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import patch
+
+
+def fixture_archive(version=patch.VERSION):
+    files = {
+        "package.json": json.dumps({"name": "antigravity", "version": version}).encode(),
+        "dist/preload.js": b'"use strict";\n',
+        "dist/menu.js": b"""
+function configureViewZoomMenu(appMenu) {
+    return appMenu.items.find(item => item.label === 'View');
+}
+function addItemToSubmenu(appMenu, submenuLabel) {
+    return appMenu.items.find(item => item.label === submenuLabel);
+}
+function setup(menu) { electron_1.Menu.setApplicationMenu(menu); }
+function update(menu) { electron_1.Menu.setApplicationMenu(menu); }
+""",
+        "unchanged.txt": "원본 문서 Settings\n".encode("utf-8"),
+    }
+    header = {"files": {"package.json": {}, "dist": {"files": {"preload.js": {}, "menu.js": {}}},
+                        "unchanged.txt": {}, "external.bin": {"unpacked": True, "size": 5}}}
+    for name, entry in patch.entries(header["files"]):
+        if name in files:
+            entry.update(offset="0", size=len(files[name]))
+    return patch.write_archive(header, files)
+
+
+class PatchTests(unittest.TestCase):
+    def setUp(self):
+        work = ROOT / ".test-work"
+        work.mkdir(exist_ok=True)
+        self.temporary = tempfile.TemporaryDirectory(dir=work)
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        self.app = self.root / "app"
+        (self.app / "resources").mkdir(parents=True)
+        self.archive = self.app / "resources/app.asar"
+        self.original = fixture_archive()
+        self.archive.write_bytes(self.original)
+        self.hash_mock = mock_patch.object(patch, "ORIGINAL_SHA256", patch.digest(self.original))
+        self.hash_mock.start()
+        self.addCleanup(self.hash_mock.stop)
+        self.close_guard = mock_patch.object(patch, "require_closed_app")
+        self.guard = self.close_guard.start()
+        self.addCleanup(self.close_guard.stop)
+        self.manager = patch.Patch(self.app, self.root / "state")
+
+    def test_round_trip_and_unpacked_metadata(self):
+        header, files = patch.read_archive(self.original)
+        rebuilt = patch.write_archive(header, files)
+        new_header, new_files = patch.read_archive(rebuilt)
+        self.assertEqual(files, new_files)
+        self.assertEqual(header, new_header)
+        self.assertEqual(new_header["files"]["external.bin"], {"unpacked": True, "size": 5})
+
+    def test_build_changes_only_reviewed_files(self):
+        patched, details = patch.build_patch(self.original)
+        _, files = patch.read_archive(patched)
+        self.assertEqual(details["translations"], 580)
+        self.assertEqual(set(details["changedFiles"]), {"dist/menu.js", "dist/preload.js"})
+        self.assertEqual(files["unchanged.txt"], "원본 문서 Settings\n".encode("utf-8"))
+        self.assertIn(patch.MARKER, files["dist/preload.js"])
+        self.assertNotIn(b"__KOREAN_TRANSLATIONS__", files["dist/preload.js"])
+
+    def test_damaged_archive_is_rejected(self):
+        damaged = bytearray(self.original)
+        damaged[-1] ^= 1
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            patch.read_archive(bytes(damaged))
+
+    def test_unknown_version_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Supported target"):
+            patch.build_patch(fixture_archive("9.9.9"))
+        self.assertFalse(self.manager.backup.exists())
+
+    def test_unknown_build_is_rejected(self):
+        header, files = patch.read_archive(self.original)
+        files["unchanged.txt"] += b"changed"
+        with self.assertRaisesRegex(ValueError, "reviewed build"):
+            patch.build_patch(patch.write_archive(header, files))
+
+    def test_apply_reapply_and_byte_identical_restore(self):
+        self.manager.prepare()
+        self.assertEqual(self.archive.read_bytes(), self.original)
+        self.assertEqual(self.manager.install()["status"], "installed")
+        self.assertEqual(self.manager.install()["status"], "already_installed")
+        self.manager.prepare()
+        self.assertEqual(self.manager.install()["status"], "already_installed")
+        self.assertEqual(self.manager.restore()["status"], "restored")
+        self.assertEqual(self.archive.read_bytes(), self.original)
+        self.assertEqual(self.manager.restore()["status"], "already_original")
+
+    def test_running_app_blocks_replacement(self):
+        self.manager.prepare()
+        self.guard.side_effect = ValueError("Close Antigravity")
+        with self.assertRaisesRegex(ValueError, "Close Antigravity"):
+            self.manager.install()
+        self.assertEqual(self.archive.read_bytes(), self.original)
+
+    def test_changed_target_is_preserved(self):
+        self.manager.prepare()
+        changed = fixture_archive("9.9.9")
+        self.archive.write_bytes(changed)
+        with self.assertRaisesRegex(ValueError, "changed after prepare"):
+            self.manager.install()
+        self.assertEqual(self.archive.read_bytes(), changed)
+
+    def test_changed_target_during_preflight_is_preserved(self):
+        self.manager.prepare()
+        changed = fixture_archive("9.9.9")
+        self.guard.side_effect = lambda _: self.archive.write_bytes(changed)
+        with self.assertRaisesRegex(ValueError, "during the preflight"):
+            self.manager.install()
+        self.assertEqual(self.archive.read_bytes(), changed)
+
+    def test_corrupted_backup_blocks_restore(self):
+        self.manager.prepare()
+        self.manager.install()
+        installed = self.archive.read_bytes()
+        self.manager.backup.write_bytes(b"corrupted")
+        with self.assertRaisesRegex(ValueError, "backup hash mismatch"):
+            self.manager.restore()
+        self.assertEqual(self.archive.read_bytes(), installed)
+
+    def test_updated_app_blocks_restore(self):
+        self.manager.prepare()
+        self.manager.install()
+        updated = fixture_archive("9.9.9")
+        self.archive.write_bytes(updated)
+        with self.assertRaisesRegex(ValueError, "changed or updated"):
+            self.manager.restore()
+        self.assertEqual(self.archive.read_bytes(), updated)
+
+    def test_failed_replace_can_be_retried(self):
+        self.manager.prepare()
+        with mock_patch.object(patch.os, "replace", side_effect=PermissionError("busy")):
+            with self.assertRaises(PermissionError):
+                self.manager.install()
+        self.assertEqual(self.archive.read_bytes(), self.original)
+        self.assertFalse(list(self.archive.parent.glob("*.tmp")))
+        self.assertEqual(self.manager.install()["status"], "installed")
+
+    def test_concurrent_operations_are_rejected(self):
+        with patch.operation_lock(self.manager.state_dir):
+            with self.assertRaises((ValueError, OSError)):
+                self.manager.prepare()
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required for the syntax check")
+    def test_generated_javascript_syntax(self):
+        prepared, _ = patch.build_patch(self.original)
+        _, files = patch.read_archive(prepared)
+        for name in ("dist/menu.js", "dist/preload.js"):
+            target = self.root / Path(name).name
+            target.write_bytes(files[name])
+            result = subprocess.run(["node", "--check", str(target)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
