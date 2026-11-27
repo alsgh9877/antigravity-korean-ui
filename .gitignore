@@ -1,6 +1,9 @@
 .patch-state/
 .test-work/
 .release-work/
+.auto-state/
+auto-patch/target/
+*.lnk
 node_modules/
 __pycache__/
 *.pyc

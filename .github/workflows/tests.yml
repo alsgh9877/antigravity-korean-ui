@@ -19,3 +19,12 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: python tests/run_checks.py
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.98.0'
+          components: rustfmt, clippy
+      - run: cargo fmt --manifest-path auto-patch/Cargo.toml -- --check
+      - run: cargo clippy --manifest-path auto-patch/Cargo.toml --locked --all-targets
+      - run: cargo test --manifest-path auto-patch/Cargo.toml --locked
+      - run: cargo build --manifest-path auto-patch/Cargo.toml --release --locked
+      - run: python tests/test_auto.py auto-patch/target/release/AntigravityKoreanAuto.exe

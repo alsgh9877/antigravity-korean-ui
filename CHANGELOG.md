@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0 — 2026-11-27
+
+- Support reviewed App 2.35.2 and retain 2.35.0; immutable per-version backups.
+- Add a Rust background monitor with Windows sign-in startup, typed CLI/MCP
+  commands, dry runs, revision checks, a singleton lock and ordered batches.
+- Detect stable App replacements; back up and prepare while open, then apply
+  after natural exit. Never terminate user work.
+- Opt-in module compatibility accepts Antigravity 2.x only when all three complete
+  patch modules match reviewed fingerprints. Changed modules require review.
+- Guard the executable during atomic replacement and rebuild candidates from
+  verified backups. Detached workers do not inherit caller pipes or locks.
+- Preserve the existing Python ASAR engine and JavaScript translation catalog.
+
+
 ## 0.2.1 — 2026-11-27
 
 - Expanded to 3,352 exact translations and 368 dynamic patterns.

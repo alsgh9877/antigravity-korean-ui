@@ -12,6 +12,11 @@ in `hermits-diner/antigravity-korean`, copyright 2026 hermits-diner, MIT license
 The patch tooling and UI hook were developed for this project, with AI assistance.
 The combined catalog incorporates that upstream work and locally reviewed additions.
 
+The Rust automatic reapplication controller uses the pinned crates listed in
+[THIRD_PARTY.md](THIRD_PARTY.md). Their supplied license texts are preserved in
+`LICENSES/rust/`. The existing Python ASAR engine and JavaScript translation
+runtime remain separate components.
+
 Google Antigravity is a Google product. This community project is independently
 maintained. Google application binaries, original ASAR files, and user profiles
 are outside the repository and release artifacts.

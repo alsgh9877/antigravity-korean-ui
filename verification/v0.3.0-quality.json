@@ -1,0 +1,77 @@
+{
+  "version": "0.3.0",
+  "date": "2026-11-27",
+  "target": {
+    "app": "2.35.2",
+    "os": "Windows11 x64",
+    "rust": "1.98.0",
+    "python": "3.11"
+  },
+  "checks": {
+    "python": {
+      "passed": 20,
+      "total": 20
+    },
+    "dom": {
+      "passed": 13,
+      "total": 13
+    },
+    "native_fixture": {
+      "passed": 6,
+      "total": 6
+    },
+    "rust": {
+      "passed": 7,
+      "total": 7
+    },
+    "worker_integration": {
+      "passed": 19,
+      "total": 19
+    },
+    "mcp_stdio": {
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "gates": {
+    "mcp_compatibility": {
+      "status": "pass",
+      "evidence": "LocalMcpBridge stdio initialize2025-11-25 tools/list/call; Codex/Northstar local registration",
+      "unverified": "Other host versions and cached active-session refresh"
+    },
+    "agent_workflow": {
+      "status": "pass",
+      "evidence": "Discover typed schemas; live status/configure/apply dry-run/batch and result validation via MCP"
+    },
+    "installation": {
+      "status": "pass",
+      "evidence": "Real installation; PowerShell7 and WindowsPowerShell5.1 Tower; own HKCU startup key; settings preservation",
+      "unverified": "OS reboot"
+    },
+    "recovery": {
+      "status": "pass",
+      "evidence": "Version backups, partial-update defer/resume, disabled restore, changed-module refusal"
+    },
+    "safe_automation": {
+      "status": "pass",
+      "evidence": "Natural App exit only; exclusive executable guard; operation lock+revision; deterministic candidate rebuild"
+    },
+    "delivery": {
+      "status": "pass",
+      "evidence": "Final Windows release executable and source extracted to a new long path;19 worker/upgrade/recovery checks passed. Release ZIP contains no original Google ASAR or local state."
+    },
+    "quality_report": {
+      "status": "pass",
+      "evidence": "Machine-readable record generated from executed suite and installed-state evidence"
+    }
+  },
+  "limits": [
+    "Future2.x support is identical-module compatibility, not full future-version review",
+    "Quota notice body remains English in observed home screen",
+    "Entire app/ASAR engine is not rewritten in Rust; Python remains required",
+    "No Windows reboot or post-install real Google updater run"
+  ],
+  "code_mode": "Fixed domain calls; no dynamic AI/JS runtime added to the monitor",
+  "binarySHA256": "a8b94f2efd51b603b213c7ee85233e334571bc6ca9c5f42a1f8260205a480a36",
+  "cargoLockSHA256": "911dc3ed0b2367ba7fbb354b8fe6e7560e21f33f272ce9335003e84bad7d68e1"
+}

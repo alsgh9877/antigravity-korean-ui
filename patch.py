@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
@@ -13,6 +14,15 @@ import tempfile
 
 VERSION = "2.35.0"
 ORIGINAL_SHA256 = "99ff7f6cf1219f46c8437df65ca866e384836b5230adba8efd91b3152f823e15"
+REVIEWED_ORIGINALS = {
+    "2.35.2": "e057115571cf5085406d20f2427a5afac272b712ec84332c7157da0113d4b2d0",
+}
+# These are the complete, unmodified modules, not snippets or loose anchors.
+COMPATIBLE_MODULE_SHA256 = {
+    "dist/preload.js": "2973a6bfd3154fd20c58cbb6643dbf0a5e0cc4fd8a5894c4496f3db5c6231475",
+    "dist/menu.js": "a6cde959efd16f0c99bdcb66d2228445bb7b2f00d0cb5a51aa1df6a8d933db13",
+    "dist/updater.js": "6f8dbba51f45894e06903f9a030ff6c292df6563573750fc1f777bed4238a429",
+}
 ROOT = Path(__file__).resolve().parent
 MARKER = b"__antigravityKoreanUI"
 NATIVE_DIALOG_HOOK = """
@@ -113,12 +123,32 @@ def write_archive(header, files):
     return struct.pack("<II", 4, len(header_pickle)) + header_pickle + b"".join(blobs)
 
 
-def build_patch(original, source_dir=ROOT):
+def compatibility(original, files=None):
+    if files is None:
+        _, files = read_archive(original)
+    package = json.loads(files["package.json"])
+    version = package.get("version", "")
+    identity = package.get("name") == "antigravity" and bool(re.fullmatch(r"2\.\d{1,5}\.\d{1,5}", version))
+    reviewed = {VERSION: ORIGINAL_SHA256, **REVIEWED_ORIGINALS}
+    exact = identity and digest(original) == reviewed.get(version)
+    modules_match = identity and all(digest(files.get(name, b"")) == expected
+                                     for name, expected in COMPATIBLE_MODULE_SHA256.items())
+    return {"version": version, "reviewedBuild": exact, "compatibleModules": modules_match,
+            "proof": "reviewed_build" if exact else "identical_patch_modules" if modules_match else "unsupported"}
+
+
+def source_digest(source_dir=ROOT):
+    names = ("patch.py", "ui-ko.js", "translation-core.js", "locales/ko-KR.json", "locales/ko-KR.patterns.json")
+    return digest(b"".join(name.encode() + b"\0" + (source_dir / name).read_bytes() + b"\0" for name in names))
+
+
+def build_patch(original, source_dir=ROOT, allow_compatible=False):
     header, original_files = read_archive(original)
+    support = compatibility(original, original_files)
     package = json.loads(original_files["package.json"])
-    if package.get("name") != "antigravity" or package.get("version") != VERSION:
-        raise ValueError(f"Supported target is Antigravity App {VERSION} for Windows x64")
-    if digest(original) != ORIGINAL_SHA256:
+    if package.get("name") != "antigravity" or not re.fullmatch(r"2\.\d{1,5}\.\d{1,5}", support["version"]):
+        raise ValueError("Supported target is a reviewed Antigravity App 2.x build for Windows x64")
+    if not support["reviewedBuild"] and not (allow_compatible and support["compatibleModules"]):
         raise ValueError("The original ASAR differs from the reviewed build; no files were changed")
     if MARKER in original_files["dist/preload.js"]:
         raise ValueError("The input archive already has a Korean patch")
@@ -189,7 +219,8 @@ function localizeNativeMenu(menu) {
     changed = [name for name, data in verified.items() if data != original_files[name]]
     if set(changed) != {"dist/menu.js", "dist/preload.js", "dist/updater.js"}:
         raise ValueError(f"Unexpected changed files: {changed}")
-    return patched, {"translations": len(dictionary), "patterns": len(patterns), "verifiedFiles": len(verified), "changedFiles": changed}
+    return patched, {"translations": len(dictionary), "patterns": len(patterns), "verifiedFiles": len(verified),
+                     "changedFiles": changed, "compatibility": support["proof"], "patchSourceSHA256": source_digest(source_dir)}
 
 
 def atomic_write(path, data):
@@ -241,7 +272,10 @@ def operation_lock(state_dir):
 def require_closed_app(app_dir):
     if os.name != "nt":
         raise ValueError("Installing or restoring this release requires Windows")
-    environment = dict(os.environ, ANTIGRAVITY_KO_TARGET=str((app_dir / "Antigravity.exe").resolve()))
+    target = str((app_dir / "Antigravity.exe").resolve())
+    if target.startswith("\\\\?\\"):
+        target = target[4:]
+    environment = dict(os.environ, ANTIGRAVITY_KO_TARGET=target)
     command = (
         "$ErrorActionPreference='Stop'; "
         "$running=Get-CimInstance Win32_Process -Filter \"Name='Antigravity.exe'\" | "
@@ -259,11 +293,48 @@ def require_closed_app(app_dir):
         raise ValueError("Could not verify that Antigravity is closed")
 
 
+@contextmanager
+def closed_app_guard(app_dir):
+    """Deny opening the target executable while checking and replacing its ASAR."""
+    if os.name != "nt":
+        require_closed_app(app_dir)
+        yield
+        return
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    create = kernel.CreateFileW
+    create.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p,
+                       wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    create.restype = wintypes.HANDLE
+    close = kernel.CloseHandle
+    close.argtypes = [wintypes.HANDLE]
+    close.restype = wintypes.BOOL
+    executable = str((app_dir / "Antigravity.exe").resolve())
+    # Share mode zero prevents a fresh CreateProcess from opening the image and
+    # prevents an installer replacing this executable during the critical section.
+    handle = create(executable, 0x80000000, 0, None, 3, 0x80, None)
+    if handle == wintypes.HANDLE(-1).value:
+        raise ValueError("Close Antigravity before patching; could not exclusively guard its executable")
+    try:
+        require_closed_app(app_dir)
+        yield
+    finally:
+        close(handle)
+
+
 class Patch:
-    def __init__(self, app_dir, state_dir):
+    def __init__(self, app_dir, state_dir, allow_compatible=False):
         self.app_dir = app_dir.resolve()
         self.archive = self.app_dir / "resources/app.asar"
-        self.state_dir = state_dir.resolve() / VERSION
+        _, files = read_archive(self.archive.read_bytes())
+        package = json.loads(files["package.json"])
+        self.version = package.get("version", "")
+        if package.get("name") != "antigravity" or not re.fullmatch(r"\d{1,5}\.\d{1,5}\.\d{1,5}", self.version):
+            raise ValueError("Invalid Antigravity package identity or version")
+        self.allow_compatible = allow_compatible
+        self.state_root = state_dir.resolve()
+        self.state_dir = self.state_root / self.version
         self.backup = self.state_dir / "original.asar"
         self.prepared = self.state_dir / "prepared.asar"
         self.manifest = self.state_dir / "manifest.json"
@@ -272,40 +343,55 @@ class Patch:
         current = self.archive.read_bytes()
         _, files = read_archive(current)
         package = json.loads(files["package.json"])
+        support = compatibility(current, files)
+        previous = json.loads(self.manifest.read_text("utf-8")) if self.manifest.exists() else {}
+        backup_ok = False
+        if self.backup.exists():
+            original = self.backup.read_bytes()
+            original_support = compatibility(original)
+            backup_ok = (digest(original) == previous.get("originalSHA256")
+                         and original_support["version"] == self.version
+                         and (original_support["reviewedBuild"] or original_support["compatibleModules"]))
+        own_patch = backup_ok and digest(current) == previous.get("patchedSHA256")
         return {
             "version": package.get("version"), "sha256": digest(current),
-            "supportedOriginal": digest(current) == ORIGINAL_SHA256,
+            "supportedOriginal": support["reviewedBuild"],
+            "compatibleModules": support["compatibleModules"], "compatibility": "managed_patch" if own_patch else support["proof"],
             "koreanPatchDetected": MARKER in files.get("dist/preload.js", b""),
-            "backupAvailable": self.backup.exists() and digest(self.backup.read_bytes()) == ORIGINAL_SHA256,
+            "backupAvailable": backup_ok, "managedPatch": own_patch,
+            "patchCurrent": own_patch and previous.get("patchSourceSHA256") == source_digest(),
+            "stateDirectory": str(self.state_dir),
         }
 
     def prepare(self):
-        with operation_lock(self.state_dir):
+        with operation_lock(self.state_root):
             current = self.archive.read_bytes()
             original = current
             if self.manifest.exists() and self.backup.exists():
                 previous = json.loads(self.manifest.read_text("utf-8"))
-                if digest(current) == previous["patchedSHA256"]:
+                if digest(current) in {previous["patchedSHA256"], previous.get("expectedInstalledSHA256")}:
                     original = self.backup.read_bytes()
-            patched, details = build_patch(original)
+            if compatibility(original)["version"] != self.version:
+                raise ValueError("Installed app changed after prepare; start a new operation")
+            patched, details = build_patch(original, allow_compatible=self.allow_compatible)
             if self.backup.exists() and self.backup.read_bytes() != original:
                 raise ValueError("Existing backup differs from the reviewed original")
             if not self.backup.exists():
                 atomic_write(self.backup, original)
             atomic_write(self.prepared, patched)
             manifest = {
-                "version": VERSION, "originalSHA256": digest(original),
+                "version": self.version, "originalSHA256": digest(original),
                 "expectedInstalledSHA256": digest(current), "patchedSHA256": digest(patched), **details,
             }
             atomic_write(self.manifest, json.dumps(manifest, indent=2).encode("utf-8"))
             return {"status": "prepared", **manifest}
 
     def install(self):
-        with operation_lock(self.state_dir):
+        with operation_lock(self.state_root):
             manifest = json.loads(self.manifest.read_text("utf-8"))
             current_hash = digest(self.archive.read_bytes())
             if current_hash == manifest["patchedSHA256"]:
-                return {"status": "already_installed", "version": VERSION}
+                return {"status": "already_installed", "version": self.version}
             if current_hash != manifest["expectedInstalledSHA256"]:
                 raise ValueError("Installed app changed after prepare; installation was cancelled")
             patched = self.prepared.read_bytes()
@@ -313,30 +399,39 @@ class Patch:
                 raise ValueError("Prepared patch hash mismatch")
             if digest(self.backup.read_bytes()) != manifest["originalSHA256"]:
                 raise ValueError("Original backup hash mismatch")
+            # Rebuild from the verified backup: a locally edited manifest cannot
+            # turn an arbitrary prepared archive into an approved patch.
+            expected, _ = build_patch(self.backup.read_bytes(), allow_compatible=self.allow_compatible)
+            if expected != patched:
+                raise ValueError("Prepared patch differs from the current patch source")
             read_archive(patched)
-            require_closed_app(self.app_dir)
-            if digest(self.archive.read_bytes()) != current_hash:
-                raise ValueError("App changed during the preflight check")
-            atomic_write(self.archive, patched)
-            return {"status": "installed", "version": VERSION, "sha256": digest(patched)}
+            with closed_app_guard(self.app_dir):
+                if digest(self.archive.read_bytes()) != current_hash:
+                    raise ValueError("App changed during the preflight check")
+                atomic_write(self.archive, patched)
+            return {"status": "installed", "version": self.version, "sha256": digest(patched)}
 
     def restore(self):
-        with operation_lock(self.state_dir):
+        with operation_lock(self.state_root):
             manifest = json.loads(self.manifest.read_text("utf-8"))
             current_hash = digest(self.archive.read_bytes())
             if current_hash == manifest["originalSHA256"]:
-                return {"status": "already_original", "version": VERSION}
+                return {"status": "already_original", "version": self.version}
             if current_hash != manifest["patchedSHA256"]:
                 raise ValueError("The app has changed or updated; restore was cancelled")
             original = self.backup.read_bytes()
-            if digest(original) != manifest["originalSHA256"] or digest(original) != ORIGINAL_SHA256:
+            if digest(original) != manifest["originalSHA256"]:
+                raise ValueError("Original backup hash mismatch")
+            support = compatibility(original)
+            if (support["version"] != self.version
+                    or not (support["reviewedBuild"] or support["compatibleModules"])):
                 raise ValueError("Original backup hash mismatch")
             read_archive(original)
-            require_closed_app(self.app_dir)
-            if digest(self.archive.read_bytes()) != current_hash:
-                raise ValueError("App changed during the preflight check")
-            atomic_write(self.archive, original)
-            return {"status": "restored", "version": VERSION, "sha256": digest(original)}
+            with closed_app_guard(self.app_dir):
+                if digest(self.archive.read_bytes()) != current_hash:
+                    raise ValueError("App changed during the preflight check")
+                atomic_write(self.archive, original)
+            return {"status": "restored", "version": self.version, "sha256": digest(original)}
 
 
 def main():
@@ -345,9 +440,10 @@ def main():
     default_app = Path(os.environ.get("LOCALAPPDATA", ".")) / "Programs/Antigravity"
     parser.add_argument("--app-dir", type=Path, default=default_app, help="Folder containing Antigravity.exe and resources/")
     parser.add_argument("--state-dir", type=Path, default=ROOT / ".patch-state", help="Local backup and prepared-patch folder")
+    parser.add_argument("--allow-compatible", action="store_true", help="Also accept Antigravity 2.x with all three reviewed patch modules byte-identical")
     args = parser.parse_args()
     try:
-        result = getattr(Patch(args.app_dir, args.state_dir), args.action)()
+        result = getattr(Patch(args.app_dir, args.state_dir, args.allow_compatible), args.action)()
     except (OSError, ValueError, KeyError, struct.error, subprocess.SubprocessError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1
