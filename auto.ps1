@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet('status','apply','restore','configure','batch','describe','setup')]
+    [ValidateSet('status','apply','restore','configure','batch','launch','describe','setup')]
     [string]$Action = 'status',
     [string]$InputJson = '{}'
 )

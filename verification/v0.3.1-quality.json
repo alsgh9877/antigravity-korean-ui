@@ -1,0 +1,76 @@
+{
+  "version": "0.3.1",
+  "date": "2026-11-27",
+  "target": {
+    "app": "2.35.2",
+    "os": "Windows11 x64",
+    "rust": "1.98.0"
+  },
+  "checks": {
+    "python": {
+      "passed": 20,
+      "total": 20
+    },
+    "dom": {
+      "passed": 13,
+      "total": 13
+    },
+    "native_fixture": {
+      "passed": 6,
+      "total": 6
+    },
+    "rust": {
+      "passed": 7,
+      "total": 7
+    },
+    "one_shot_launch": {
+      "passed": 21,
+      "total": 21
+    },
+    "mcp_stdio": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "gates": {
+    "mcp_compatibility": {
+      "status": "pass",
+      "evidence": "Shared bridge initialize2025-11-25;6 discovered commands;live launch/status/configure/dry-run/invalid/batch"
+    },
+    "agent_workflow": {
+      "status": "pass",
+      "evidence": "Discover and invoke one-shot launch; structured background_worker=false and mode=on_launch"
+    },
+    "installation": {
+      "status": "pass",
+      "evidence": "Live configuration;desktop/Start menu shortcut targets checked;own login Run value absent"
+    },
+    "recovery": {
+      "status": "pass",
+      "evidence": "Version originals,unknown module refusal,disabled restore remains original"
+    },
+    "safe_automation": {
+      "status": "pass",
+      "evidence": "Trusted configured paths; unknown modules preserved; launch/operation locks; disabled restore respected; no resident monitor or login Run value"
+    },
+    "delivery": {
+      "status": "pass",
+      "evidence": "Release ZIP extracted into a fresh folder;21 one-shot launcher/update/restore checks passed; package source and executable compared byte-for-byte"
+    },
+    "quality_report": {
+      "status": "pass",
+      "evidence": "Machine-readable report compiled from74 executed local checks and fresh-package21 checks"
+    }
+  },
+  "limits": [
+    "Only Korean shortcut/CLI/MCP launch is intercepted;official updater direct auto-restart is not",
+    "No resident watcher,login startup or update-event task is installed",
+    "Real Google upgrade and OS reboot not rerun",
+    "ASAR engine remains Python;Rust controller only"
+  ],
+  "mode": "on_launch",
+  "artifact": {
+    "binarySHA256": "26f93dd4ca80683fad54decdc485ca12df6f0b6f08b98838edb6e332ae144353",
+    "freshFolderChecks": 21
+  }
+}

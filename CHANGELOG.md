@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.1 — 2026-11-27
+
+- Remove the resident monitor and Windows sign-in startup. The legacy `watch`
+  command can no longer start a worker.
+- Check once through the Korean launcher, apply compatible updates before App
+  startup, and exit. Unchanged archives are not replaced.
+- Add desktop and Start menu Korean shortcuts and a typed shared MCP `launch`
+  command. Preserve other applications' shortcuts.
+- Verify update-before-startup with a compiled test App, including disabled
+  restore and no remaining launcher process.
+- The official updater's direct automatic restart bypasses the shortcut; close
+  and reopen via the Korean launcher when that happens.
+
+
 ## 0.3.0 — 2026-11-27
 
 - Support reviewed App 2.35.2 and retain 2.35.0; immutable per-version backups.

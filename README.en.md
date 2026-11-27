@@ -1,6 +1,6 @@
 # Antigravity Korean UI
 
-A community Korean UI patch for the Windows Antigravity desktop app. **0.3.0 adds automatic reapplication after App updates**, retaining 3,352 exact translations and 368 dynamic patterns. Reviewed originals: **App 2.35.0 and 2.35.2, Windows 11 x64**. [Validation](VALIDATION-v0.3.0.md) · [Attribution](NOTICE.md)
+A community Korean UI patch for the Windows Antigravity desktop app. **0.3.1 removes resident monitoring and applies compatible updates once when the Korean shortcut is used**, retaining 3,352 exact translations and 368 dynamic patterns. Reviewed originals: **App 2.35.0 and 2.35.2, Windows 11 x64**. [Validation](VALIDATION-v0.3.1.md) · [Attribution](NOTICE.md)
 
 ## Manual installation
 
@@ -14,27 +14,20 @@ python patch.py install
 
 Reopen the App after `installed`. Default installation: `%LOCALAPPDATA%\Programs\Antigravity`. Pass `--app-dir 'D:\Apps\Antigravity'` to each command for another installation. Backups are stored in `.patch-state/<actual-app-version>/`. Keep that root when upgrading an older patch; `--state-dir` selects another root.
 
-## Automatic reapplication
+## Apply on the next launch after an update
 
-Extract the Windows x64 release ZIP into a permanent folder. The Rust executable is included; the existing ASAR engine still needs Python.
+0.3.1 removes resident monitoring and sign-in startup. Install Python 3.10+ and extract the Windows release ZIP into a permanent folder, preserving `.patch-state` backups. Existing0.3.0 users first run its `disable-auto.ps1` before replacing the executable.
 
 ```powershell
 .\install-auto.ps1
 .\auto.ps1 status
 ```
 
-`enabled`, `startup_registered`, `watcher_running` should be `true`. The worker starts at Windows sign-in, detects replacements, backs up the new original and applies a compatible patch **after the App exits naturally**. It never terminates ongoing work. If the updater immediately reopens the App, reapplication waits for the next exit. Unknown modules produce `needs_review`.
+Use the **Antigravity 한국어** shortcut created on the desktop and Start menu. It checks once, patches a compatible update before App startup and exits. Status reports `mode:on_launch`, `watcher_running:false`, `startup_registered:false`. Unchanged archives are not replaced.
 
-Additional Antigravity 2.x builds are accepted only when all three complete patch modules match reviewed fingerprints. Structural compatibility is distinct from a full review of future versions. The worker downloads no code and opens no network server.
+The official updater's immediate restart launches the original executable directly. If it opens in English, close it and reopen with the Korean shortcut. No updater event monitor or background polling is installed. Existing work is never terminated.
 
-Source-only users build the executable first:
-
-```powershell
-cargo build --manifest-path auto-patch/Cargo.toml --release --locked
-Copy-Item -LiteralPath './auto-patch/target/release/AntigravityKoreanAuto.exe' -Destination './AntigravityKoreanAuto.exe'
-```
-
-Rust handles monitoring, locks, startup, state and typed CLI/MCP commands; Python transforms ASAR, and JavaScript localizes the UI. `describe` generates `local-command-v1` schemas for `status`, `apply`, `configure`, `restore`, `batch`. `invoke` receives JSON stdin and uses the same domain core as CLI/MCP. Mutations default to `dry_run:true`; configuration checks `expected_revision`. `auto.ps1` reliably collects JSON in PowerShell without console windows. [Detailed guide](AUTO-PATCH.md)
+Rust owns the one-shot controller and typed `status/apply/configure/restore/launch/batch` domain. Python still transforms ASAR and JavaScript localizes UI. [Detailed guide](AUTO-PATCH.md)
 
 ## Disable and restore
 
@@ -60,4 +53,4 @@ cargo build --manifest-path auto-patch/Cargo.toml --release --locked
 python tests/test_auto.py auto-patch/target/release/AntigravityKoreanAuto.exe
 ```
 
-Integration tests use test-owned ASARs, not Google updates or a live account. [Validation](VALIDATION-v0.3.0.md) records installed-App evidence and remaining English quota notices. User messages, code, terminals, input values and external pages remain protected. Google binaries, backups, credentials and user profiles are excluded from releases.
+Integration tests use test-owned ASARs, not Google updates or a live account. [Validation](VALIDATION-v0.3.1.md) records installed-App evidence and remaining English quota notices. User messages, code, terminals, input values and external pages remain protected. Google binaries, backups, credentials and user profiles are excluded from releases.

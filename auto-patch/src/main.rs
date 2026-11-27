@@ -6,7 +6,6 @@ use fs2::FileExt;
 use schemars::{JsonSchema, schema_for};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
-use sha2::{Digest, Sha256};
 use std::{
     env,
     fs::{self, File, OpenOptions},
@@ -95,6 +94,8 @@ enum BatchItem {
     Restore(Change),
     #[serde(rename = "configure")]
     Configure(Configure),
+    #[serde(rename = "launch")]
+    Launch(Empty),
 }
 
 #[derive(Deserialize, JsonSchema)]
@@ -158,10 +159,6 @@ fn clock_ms() -> u128 {
         .as_millis()
 }
 
-fn sha(data: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(data))
-}
-
 fn read_json<T: DeserializeOwned>(path: &Path) -> Result<T> {
     Ok(serde_json::from_slice(&fs::read(path)?)?)
 }
@@ -222,7 +219,7 @@ fn hidden(command: &mut Command) -> &mut Command {
 }
 
 // Pipe output is drained concurrently; neither a full pipe nor a stuck child can
-// hang the watcher or an MCP request. A timeout is reported without resending.
+// hang the launcher or an MCP request. A timeout is reported without resending.
 fn output(mut command: Command, timeout: Duration) -> Result<std::process::Output> {
     hidden(&mut command)
         .stdin(Stdio::null())
@@ -378,24 +375,24 @@ impl App {
             Err(error) => return Err(error),
         };
         let startup = self
-            .startup_command()
+            .legacy_startup_command()
             .and_then(|expected| platform::startup_get().map(|actual| actual == Some(expected)));
         let startup_registered = matches!(&startup, Ok(true));
         let startup_error = startup.err();
         Ok(
             json!({"revision":config.revision,"enabled":config.enabled,"allow_compatible":config.allow_compatible,
-            "app_dir":config.app_dir,"watcher_running":watcher_running,"startup_registered":startup_registered,"startup_error":startup_error,
+            "app_dir":config.app_dir,"mode":if config.enabled {"on_launch"} else {"disabled"},"watcher_running":watcher_running,"startup_registered":startup_registered,"startup_error":startup_error,
             "app_running":self.running(&config)?,"patch":patch,"last_result":last,
-            "policy":"wait_for_app_exit; never terminate user work; unknown modules require review"}),
+            "policy":"check once on explicit launcher invocation; no background monitor or login startup; unknown modules require review"}),
         )
     }
     fn apply(&self, input: Change) -> Result<Value> {
         let _operation = lock(&self.state("operation.lock"))?;
         self.apply_inner(&self.config()?, input.dry_run)
     }
-    fn auto_apply(&self) -> Result<Value> {
+    fn apply_on_launch(&self) -> Result<Value> {
         let _operation = lock(&self.state("operation.lock"))?;
-        // Reload under the same lock used by configure and restore. A watcher
+        // Reload under the same lock used by configure and restore. A queued launcher
         // that observed enabled=true earlier cannot undo a completed restore.
         let config = self.config()?;
         if !config.enabled {
@@ -460,31 +457,14 @@ impl App {
         let result = self.engine(&config, "restore")?;
         self.record("restored", result)
     }
-    fn startup_command(&self) -> Result<String> {
+    fn legacy_startup_command(&self) -> Result<String> {
         let executable = env::current_exe()?;
         let value = format!(
             "\"{}\" --root \"{}\" watch",
             executable.display(),
             self.root.display()
         );
-        if value.encode_utf16().count() > 260 {
-            return Err(fail(
-                "startup_path_too_long",
-                "Windows Run entry exceeds 260 characters",
-            ));
-        }
         Ok(value)
-    }
-    fn start_watcher(&self) -> Result<()> {
-        platform::spawn_detached(
-            &env::current_exe()?,
-            &[
-                "--root".into(),
-                self.root.as_os_str().to_owned(),
-                "watch".into(),
-            ],
-            &self.root,
-        )
     }
     fn configure(&self, input: Configure) -> Result<Value> {
         let _operation = lock(&self.state("operation.lock"))?;
@@ -496,7 +476,7 @@ impl App {
             ));
         }
         self.validate(&config)?;
-        let expected_startup = self.startup_command()?;
+        let expected_startup = self.legacy_startup_command()?;
         let old_startup = platform::startup_get()?;
         if old_startup
             .as_ref()
@@ -509,33 +489,21 @@ impl App {
         }
         if input.dry_run {
             return Ok(
-                json!({"dry_run":true,"revision":config.revision,"enabled":input.enabled,"startup_command":expected_startup}),
+                json!({"dry_run":true,"revision":config.revision,"enabled":input.enabled,"mode":if input.enabled {"on_launch"} else {"disabled"},"startup_registered":false}),
             );
         }
-        let old_config = config.clone();
         config.enabled = input.enabled;
         config.revision = config
             .revision
             .checked_add(1)
             .ok_or_else(|| fail("revision_overflow", "Configuration revision is exhausted"))?;
-        platform::startup_set(if config.enabled {
-            Some(&expected_startup)
-        } else {
-            None
-        })?;
+        platform::startup_set(None)?;
         if let Err(error) = atomic_json(&self.state("config.json"), &config) {
             platform::startup_set(old_startup.as_deref())?;
             return Err(error);
         }
-        if config.enabled
-            && let Err(error) = self.start_watcher()
-        {
-            atomic_json(&self.state("config.json"), &old_config)?;
-            platform::startup_set(old_startup.as_deref())?;
-            return Err(error);
-        }
         Ok(
-            json!({"revision":config.revision,"enabled":config.enabled,"startup_registered":config.enabled}),
+            json!({"revision":config.revision,"enabled":config.enabled,"mode":if config.enabled {"on_launch"} else {"disabled"},"startup_registered":false}),
         )
     }
     fn dispatch(&self, command: &str, input: Value) -> Result<Value> {
@@ -547,6 +515,10 @@ impl App {
             "apply" => self.apply(serde_json::from_value(input)?),
             "restore" => self.restore(serde_json::from_value(input)?),
             "configure" => self.configure(serde_json::from_value(input)?),
+            "launch" => {
+                let _: Empty = serde_json::from_value(input)?;
+                self.launch()
+            }
             "batch" => {
                 let batch: Batch = serde_json::from_value(input)?;
                 if batch.items.is_empty() || batch.items.len() > 8 {
@@ -559,6 +531,7 @@ impl App {
                         BatchItem::Apply(input) => self.apply(input),
                         BatchItem::Restore(input) => self.restore(input),
                         BatchItem::Configure(input) => self.configure(input),
+                        BatchItem::Launch(_) => self.launch(),
                     };
                     match result {
                         Ok(value) => results.push(json!({"ok":true,"value":value})),
@@ -576,78 +549,8 @@ impl App {
             )),
         }
     }
-    fn watch(&self) -> Result<Value> {
-        let _singleton = match lock(&self.state("watcher.lock")) {
-            Ok(lock) => lock,
-            Err(error) if error.code == "busy" => return Ok(json!({"state":"already_watching"})),
-            Err(error) => return Err(error),
-        };
-        let mut stable_tag = String::new();
-        let mut since = Instant::now();
-        let mut handled = String::new();
-        let mut pending = false;
-        let mut last_attempt = Instant::now() - Duration::from_secs(60);
-        loop {
-            let config = self.config()?;
-            if !config.enabled {
-                return Ok(json!({"state":"disabled"}));
-            }
-            // Polling a few metadata entries also survives replacement of the
-            // entire resources directory during an installer update.
-            let tag = self.fingerprint(&config)?;
-            if tag != stable_tag {
-                stable_tag = tag.clone();
-                since = Instant::now();
-            }
-            if since.elapsed() >= Duration::from_secs(9)
-                && (tag != handled || pending)
-                && last_attempt.elapsed() >= Duration::from_secs(15)
-            {
-                let running = self.running(&config)?;
-                if tag != handled || !running {
-                    last_attempt = Instant::now();
-                    match self.auto_apply() {
-                        Ok(result) => {
-                            pending = result["state"] == "waiting_for_app_exit";
-                            handled = tag;
-                        }
-                        Err(error) => {
-                            // A partial update, transient lock, or a process
-                            // starting during preflight never authorizes a write.
-                            let _ = self.record("deferred", json!({"error":error}));
-                            pending = true;
-                        }
-                    }
-                }
-            }
-            // Heartbeats are in memory; idle monitoring does not write logs or
-            // rehash the large archive on every poll.
-            thread::sleep(Duration::from_secs(3));
-        }
-    }
-    fn fingerprint(&self, config: &Config) -> Result<String> {
-        let mut bytes = Vec::new();
-        for path in [
-            config.app_dir.join("resources/app.asar"),
-            self.root.join("patch.py"),
-            self.root.join("ui-ko.js"),
-            self.root.join("translation-core.js"),
-            self.root.join("locales/ko-KR.json"),
-            self.root.join("locales/ko-KR.patterns.json"),
-        ] {
-            match fs::metadata(path) {
-                Ok(meta) => bytes.extend_from_slice(
-                    format!("{}:{:?};", meta.len(), meta.modified()?).as_bytes(),
-                ),
-                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-                    bytes.extend_from_slice(b"missing;")
-                }
-                Err(error) => return Err(error.into()),
-            }
-        }
-        Ok(sha(&bytes))
-    }
     fn launch(&self) -> Result<Value> {
+        let _launch = lock(&self.state("launch.lock"))?;
         let config = self.config()?;
         self.validate(&config)?;
         if !self.running(&config)? {
@@ -656,7 +559,7 @@ impl App {
             if config.enabled {
                 let started = Instant::now();
                 loop {
-                    match self.auto_apply() {
+                    match self.apply_on_launch() {
                         Ok(_) => break,
                         Err(error)
                             if error.code == "busy"
@@ -677,10 +580,7 @@ impl App {
             &[],
             &config.app_dir,
         )?;
-        if config.enabled {
-            self.start_watcher()?;
-        }
-        Ok(json!({"state":"launched"}))
+        Ok(json!({"state":"launched","mode":"on_launch","background_worker":false}))
     }
 }
 
@@ -690,10 +590,11 @@ fn describe() -> Value {
             "effects":{"readOnly":read_only,"idempotent":read_only || name == "apply" || name == "restore","external":false}})
     }
     json!({"contract":"local-command-v1","app":"antigravity-korean-ui","version":env!("CARGO_PKG_VERSION"),"commands":[
-        item::<Empty>("status","설치된 한글 패치, 자동 감시, 시작 프로그램과 마지막 처리 결과를 조회합니다.",true),
+        item::<Empty>("status","설치된 한글 패치, 실행 시 1회 확인 설정과 남은 감시·시작 프로그램 상태를 조회합니다.",true),
         item::<Change>("apply","버전별 원본을 백업하고 호환되는 한글 패치를 재적용합니다. 실행 중인 앱은 닫지 않고 종료를 기다립니다. dry_run 기본값 true.",false),
-        item::<Configure>("configure","현재 revision을 검사한 뒤 자동 감시와 Windows 로그인 자동 실행을 함께 켜거나 끕니다. dry_run 기본값 true.",false),
+        item::<Configure>("configure","현재 revision을 검사해 앱 실행 시 1회 패치 확인을 켜거나 끕니다. 기존 로그인 자동 실행을 해제하며 상주 프로세스를 시작하지 않습니다. dry_run 기본값 true.",false),
         item::<Change>("restore","자동 적용을 끈 뒤 종료된 앱을 해당 버전의 원본으로 복원합니다. dry_run 기본값 true.",false),
+        item::<Empty>("launch","설정된 Antigravity를 실행합니다. 앱이 닫혀 있고 실행 시 확인이 켜져 있으면 호환되는 패치를 먼저 한 번 적용합니다. 확인 프로세스는 종료되며 감시를 시작하지 않습니다.",false),
         item::<Batch>("batch","최대 8개 명령을 순서대로 실행하고 첫 오류에서 중단합니다. 이전 완료 효과는 유지됩니다.",false)
     ]})
 }
@@ -719,14 +620,17 @@ fn run() -> Result<Value> {
     }
     if command == "help" {
         return Ok(
-            json!({"commands":["setup JSON(app_dir,python)","status","apply [JSON]","configure JSON","restore [JSON]","batch JSON","watch","launch","describe","invoke"],"root":root}),
+            json!({"commands":["setup JSON(app_dir,python)","status","apply [JSON]","configure JSON","restore [JSON]","batch JSON","launch","describe","invoke"],"root":root}),
         );
     }
     let app = App {
         root: root.canonicalize()?,
     };
     if command == "watch" {
-        return app.watch();
+        return Err(fail(
+            "monitor_removed",
+            "상시 감시는 제거됐습니다. launch 명령을 사용하세요.",
+        ));
     }
     if command == "launch" {
         return app.launch();
@@ -860,7 +764,7 @@ mod tests {
     }
 
     #[test]
-    fn queued_auto_apply_reloads_disabled_config_under_lock() {
+    fn queued_launch_reloads_disabled_config_under_lock() {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("target/test-state")
             .join(format!("disable-{}-{}", std::process::id(), clock_ms()));
@@ -869,6 +773,6 @@ mod tests {
         config.enabled = false;
         atomic_json(&app.state("config.json"), &config).unwrap();
         // Invalid engine paths prove no engine call is attempted after disabling.
-        assert_eq!(app.auto_apply().unwrap()["state"], "disabled");
+        assert_eq!(app.apply_on_launch().unwrap()["state"], "disabled");
     }
 }
