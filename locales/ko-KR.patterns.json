@@ -1434,5 +1434,103 @@
   {
     "source": "SSH: {0}",
     "target": "SSH: {0}"
+  },
+  {
+    "source": "Yes, and always allow '{0}' in this conversation",
+    "target": "예, '{0}' 경로를 이 대화에서 항상 허용",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, and always allow '{0}'",
+    "target": "예, '{0}' 경로를 항상 허용",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, save rule for '{0}' in this conversation",
+    "target": "예, '{0}' 규칙을 이 대화에 저장",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, save rule for '{0}' globally",
+    "target": "예, '{0}' 규칙을 전체에 저장",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, allow downloads from {0} for this run",
+    "target": "예, 이번 실행에서 다운로드 허용: {0}",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, allow downloads from {0} in this conversation",
+    "target": "예, 이 대화에서 다운로드 허용: {0}",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, always allow downloads from {0}",
+    "target": "예, 항상 다운로드 허용: {0}",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, allow {0} in this conversation",
+    "target": "예, 이 대화에서 허용: {0}",
+    "preserve_markup": true
+  },
+  {
+    "source": "Yes, always allow {0}",
+    "target": "예, 항상 허용: {0}",
+    "preserve_markup": true
+  },
+  {
+    "source": "Allow {0}?",
+    "target": "다음 작업을 허용할까요? {0}"
+  },
+  {
+    "source": "Save rule to always allow {0}?",
+    "target": "다음 작업을 항상 허용하는 규칙을 저장할까요? {0}"
+  },
+  {
+    "source": "Conflicts with your configured Ask permission: {0}",
+    "target": "설정된 승인 요청 규칙과 충돌합니다: {0}"
+  },
+  {
+    "source": "Requires manual confirmation: {0}",
+    "target": "직접 확인하고 승인해야 합니다: {0}"
+  },
+  {
+    "source": "Requesting permission to {0}",
+    "target": "다음 작업의 승인을 요청합니다: {0}"
+  },
+  {
+    "source": "{0} files changed",
+    "target": "파일 {0}개 변경됨"
+  },
+  {
+    "source": "Load older messages, {0} of {1} shown",
+    "target": "이전 메시지 불러오기, {1}개 중 {0}개 표시"
+  },
+  {
+    "source": "Model: {0}, Model cannot be changed while the agent is running",
+    "target": "모델: {0}, 에이전트 실행 중에는 모델을 변경할 수 없습니다",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "Agent permissions preset selector, current: {0}, Permissions cannot be changed while the agent is running",
+    "target": "에이전트 권한 기본 설정: {0}, 에이전트 실행 중에는 권한을 변경할 수 없습니다",
+    "formats": {
+      "0": "ui"
+    }
+  },
+  {
+    "source": "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in {0}.",
+    "target": "개인 사용 한도를 소진했습니다. 구독을 업그레이드하면 한도를 늘릴 수 있습니다. {0} 후에 한도가 갱신됩니다.",
+    "formats": {
+      "0": "duration"
+    }
+  },
+  {
+    "source": "No more older messages, {0} of {1} shown",
+    "target": "이전 메시지 없음, {1}개 중 {0}개 표시"
   }
 ]

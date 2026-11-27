@@ -18,10 +18,48 @@
   const pending = new Set();
   const localizedText = new WeakMap();
   const localizedAttributes = new WeakMap();
+  const localizedInline = new WeakMap();
+  const inlineValues = new WeakSet();
   let scheduled = false;
 
   __KOREAN_TRANSLATOR_CORE__;
   const translate = createKoreanTranslator(translations, patternDefinitions);
+
+  function translateInlineLabel(element) {
+    if (!element || element.closest(protectedAreas)) return;
+    const previous = localizedInline.get(element);
+    const children = Array.from(element.childNodes);
+    const strong = element.children.length === 1 && element.children[0].tagName === "STRONG" ? element.children[0] : null;
+    if (!strong || children.some(node => node !== strong && node.nodeType !== Node.TEXT_NODE)) {
+      if (previous) inlineValues.delete(previous.strong);
+      localizedInline.delete(element);
+      return;
+    }
+    const position = children.indexOf(strong);
+    const beforeNodes = children.slice(0, position), afterNodes = children.slice(position + 1);
+    const before = beforeNodes.map(node => node.nodeValue).join("");
+    const after = afterNodes.map(node => node.nodeValue).join("");
+    const sameNodes = (a, b) => a.length === b.length && a.every((node, index) => node === b[index]);
+    const sourceBefore = previous && before === previous.before && sameNodes(beforeNodes, previous.beforeNodes) ? previous.sourceBefore : before;
+    const sourceAfter = previous && after === previous.after && sameNodes(afterNodes, previous.afterNodes) ? previous.sourceAfter : after;
+    const parts = translate.inlineParts(sourceBefore, sourceAfter);
+    if (!parts || (parts.before && !beforeNodes.length) || (parts.after && !afterNodes.length)) {
+      if (previous) inlineValues.delete(previous.strong);
+      localizedInline.delete(element);
+      return;
+    }
+    if (previous && previous.strong !== strong) inlineValues.delete(previous.strong);
+    inlineValues.add(strong);
+    const write = (nodes, text) => nodes.forEach((node, index) => {
+      const value = index === 0 ? text : "";
+      localizedText.set(node, value);
+      if (node.nodeValue !== value) node.nodeValue = value;
+    });
+    write(beforeNodes, parts.before);
+    write(afterNodes, parts.after);
+    localizedInline.set(element, {...parts, sourceBefore, sourceAfter, beforeNodes, afterNodes, strong});
+    element.setAttribute("data-ko-ui", "");
+  }
 
   function translateAttributes(element) {
     // Input placeholders describe UI, while input values belong to the user.
@@ -45,6 +83,7 @@
   }
 
   function translateText(node) {
+    if (inlineValues.has(node.parentElement)) return;
     const original = node.nodeValue;
     if (localizedText.get(node) === original) return;
     const localized = translate(original);
@@ -59,10 +98,12 @@
     if (!root.isConnected) return;
     if (root.nodeType === Node.TEXT_NODE) {
       if (!root.parentElement || root.parentElement.closest(protectedAreas)) return;
+      translateInlineLabel(root.parentElement.tagName === "STRONG" ? root.parentElement.parentElement : root.parentElement);
       translateText(root);
       return;
     }
     if (root.nodeType !== Node.ELEMENT_NODE) return;
+    translateInlineLabel(root);
     translateAttributes(root);
     if (root.closest(protectedAreas)) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
@@ -79,6 +120,7 @@
       if (node.nodeType === Node.TEXT_NODE) {
         translateText(node);
       } else {
+        translateInlineLabel(node);
         translateAttributes(node);
       }
     }

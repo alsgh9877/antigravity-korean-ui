@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.1 — 2026-11-27
+
+- Expanded to 3,352 exact translations and 368 dynamic patterns.
+- Added permission-request questions, once/conversation/always allow choices,
+  saved-rule and download labels, and the deny/write-in placeholder.
+- Translated nine rich-text label templates around emphasized path/URL values
+  without replacing DOM elements, event handlers or identifiers; retain repeated
+  spaces inside path values.
+- Handle React updates to individual scope fragments and highlighted values.
+- Corrected “No” to “아니요”; added running states, file-change counts,
+  older-message labels and disabled model/permission hints.
+- Reproducible suite: 15 archive checks, 13 DOM checks and 6 native mock checks.
+- Added an own-source visual fixture; installed and restarted App 2.35.0 and
+  checked its connection and retained settings. Live permission approval was
+  not performed. See VALIDATION-v0.2.1.md.
+
 ## 0.2.0 — 2026-11-27
 
 - Expanded to 3,308 exact translations and 348 dynamic patterns.

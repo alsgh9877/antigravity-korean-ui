@@ -1,0 +1,57 @@
+{
+  "checked_date_kst": "2026-11-27",
+  "patch_version": "0.2.1",
+  "app_version": "2.35.0",
+  "exact_translations": 3352,
+  "dynamic_patterns": 368,
+  "markup_templates": 9,
+  "installed_asar_sha256": "88b1dd1c17788b6485572988a0471a73b7cd262d910c78bc6377da88e21beba4",
+  "automated": {
+    "archive": {
+      "passed": 15,
+      "total": 15
+    },
+    "dom": {
+      "passed": 13,
+      "total": 13
+    },
+    "native_mocks": {
+      "passed": 6,
+      "total": 6
+    }
+  },
+  "total_checks": 34,
+  "regression_reproduced_before_fix": 3,
+  "opaque_values_and_elements_preserved": true,
+  "final_restart": {
+    "mcp_connected": true,
+    "app_version": "2.35.0",
+    "settings_preserved": true
+  },
+  "visual": {
+    "kind": "own-source DOM fixture rendered with Edge",
+    "sizes": [
+      [
+        1180,
+        390
+      ],
+      [
+        780,
+        430
+      ]
+    ],
+    "korean_labels_readable": true,
+    "controls_clipped_or_overlapping": false,
+    "live_approval_flow": false,
+    "live_test": "Existing policy automatically allowed a single test file; no permission option or setting was changed."
+  },
+  "independent_review": {
+    "code": "Common GPT-6 Luna predicates; no concrete defect found in supplied post-change scope",
+    "visual": "New GPT-6.1 Terra reviewer; isolated fixture only"
+  },
+  "limits": [
+    "Original App assets, account data and private screenshots are excluded from the public repository.",
+    "User content, code, input values and external pages remain excluded.",
+    "Native dialogs are mocked tests; permission-dialog layout uses an isolated fixture."
+  ]
+}

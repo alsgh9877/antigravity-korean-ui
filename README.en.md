@@ -1,13 +1,15 @@
 # Antigravity Korean UI
 
 A community Korean interface patch for the Windows Antigravity desktop app.
-Version **0.2.0** contains 3,308 exact source strings and 348 dynamic
+Version **0.2.1** contains 3,352 exact source strings and 368 dynamic
 message patterns, including permissions, models, errors and accessibility labels.
-Its validation is documented in [VALIDATION-local.md](VALIDATION-local.md).
+Its validation is documented in [VALIDATION-v0.2.1.md](VALIDATION-v0.2.1.md).
 
 The reviewed target is **Antigravity App 2.35.0 on Windows 11 x64**. The patcher
 checks both the application version and the original ASAR SHA-256. Other builds
 require a separate compatibility review.
+
+Version 0.2.1 adds permission-request questions and scope choices, including split labels around emphasized paths. The patch preserves those values and DOM nodes, and adds running-state, file-count and disabled-control hints.
 
 ## Install
 
@@ -32,10 +34,10 @@ python patch.py install --app-dir "D:\Apps\Antigravity"
 Backups and manifests are stored in `.patch-state/2.35.0`. `--state-dir` selects
 another backup root. Use the same location for subsequent operations.
 
-## Upgrade from 0.1.0
+## Upgrade from 0.1.0 or 0.2.0
 
 Close Antigravity and keep the existing `.patch-state` directory. Replace the
-source files in the same directory with 0.2.0, then run `prepare` and `install`.
+source files in the same directory with 0.2.1, then run `prepare` and `install`.
 The patcher rebuilds from the verified original backup; restoring first is not
 necessary. If extracting the new version into a different directory, pass the
 previous state directory to both commands:
@@ -45,7 +47,7 @@ python patch.py prepare --state-dir "G:\Tools\antigravity-korean-ui-v0.1.0\.patc
 python patch.py install --state-dir "G:\Tools\antigravity-korean-ui-v0.1.0\.patch-state"
 ```
 
-Preparation reports 3,308 translations and 348 patterns. Use that same state
+Preparation reports 3,352 translations and 368 patterns. Use that same state
 directory if restoring later.
 
 ## Restore
@@ -60,7 +62,7 @@ The patcher verifies the original backup and the currently installed file before
 replacement. An app update or an unexpected modification cancels restoration.
 Keep the state directory until restoration is no longer needed.
 
-App updates can replace the patch. Version 0.2.0 supports the reviewed 2.35.0
+App updates can replace the patch. Version 0.2.1 supports the reviewed 2.35.0
 build. Updated builds need their own compatibility validation.
 
 ## Design and scope
@@ -83,7 +85,7 @@ The source catalogs are `locales/ko-KR.json` and `locales/ko-KR.patterns.json`.
 The catalogs can serve as a starting point for
 an official locale catalog. The local workaround depends on the reviewed app
 structure. Validation coverage and its limits are recorded in
-[VALIDATION.md](VALIDATION.md).
+[VALIDATION-v0.2.1.md](VALIDATION-v0.2.1.md).
 
 ## Attribution and contribution
 
@@ -105,7 +107,9 @@ npm ci --ignore-scripts --no-audit --no-fund
 python tests/run_checks.py
 ```
 
-The reproducible suite has 15 archive/install/upgrade checks, 8 DOM checks and
+The reproducible suite has 15 archive/install/upgrade checks, 13 DOM checks and
 6 mocked native-dialog/updater checks. It uses Python and Node.js 24.15+ (24.x),
 with a pinned development-only jsdom dependency, and runs without an installed
 app or account. End users only need Python to apply the patch.
+
+Generate the own-source permission layout fixture with `node tests/render_permission_fixture.cjs`. Its screenshots are layout tests, separate from a live authorization flow.

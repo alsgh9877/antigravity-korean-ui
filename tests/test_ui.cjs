@@ -42,6 +42,74 @@ async function main() {
     assert.deepEqual(nodes.map(n=>n.textContent),['모든 명령을 실행하기 전에 승인을 요청합니다.','민감한 작업을 수행하기 전에 승인을 요청합니다.','명령 실행 여부를 자동으로 판단합니다.','터보','모든 명령을 제한 없이 실행합니다.']);
     dom.window.close();return {items:5};
   });
+  await check('permission_request_questions_and_choices', async()=>{
+    const dom=await page();const samples=[
+      ['Allow write access to this path?','이 경로에 쓰기를 허용할까요?'],
+      ['Allow read access to this path?','이 경로의 읽기를 허용할까요?'],
+      ['Allow running this command outside the sandbox?','샌드박스 밖에서 이 명령의 실행을 허용할까요?'],
+      ['Yes, allow this time','예, 이번 한 번만 허용'],
+      ['Yes, and always allow in this conversation','예, 이 대화에서 항상 허용'],
+      ['Yes, always allow in this project','예, 이 프로젝트에서 항상 허용'],
+      ["Yes, and always allow 'G:\\Fixture\\Open  report' in this conversation","예, 'G:\\Fixture\\Open  report' 경로를 이 대화에서 항상 허용"],
+      ['No','아니요'],['(tell the agent what to do instead)','(대신 수행할 작업을 알려 주세요)']
+    ];
+    const nodes=samples.map(([a,b])=>({el:element(dom,'button',a),expected:b}));await start(dom);
+    for(const n of nodes)assert.equal(n.el.textContent,n.expected);dom.window.close();return {cases:samples.length};
+  });
+  await check('split_permission_labels_preserve_paths_and_elements',async()=>{
+    const dom=await page();const doc=dom.window.document;
+    const cases=[
+      ["Yes, and always allow '","' in this conversation","예, '","' 경로를 이 대화에서 항상 허용"],
+      ["Yes, and always allow '","'","예, '","' 경로를 항상 허용"],
+      ["Yes, save rule for '","' globally","예, '","' 규칙을 전체에 저장"],
+      ["Yes, save rule for '","' in this conversation","예, '","' 규칙을 이 대화에 저장"],
+      ['Yes, allow downloads from ',' for this run','예, 이번 실행에서 다운로드 허용: ',''],
+      ['Yes, always allow downloads from ','','예, 항상 다운로드 허용: ',''],
+      ['Yes, allow downloads from ',' in this conversation','예, 이 대화에서 다운로드 허용: ',''],
+      ['Yes, allow ',' in this conversation','예, 이 대화에서 허용: ',''],
+      ['Yes, always allow ','','예, 항상 허용: ','']
+    ];
+    const samples=cases.map(([before,after,kBefore,kAfter],i)=>{
+      const el=doc.createElement('label'),first=doc.createTextNode(before),value=doc.createElement('strong'),last=after?doc.createTextNode(after):null;
+      value.textContent=i===1?'Default':'G:\\Fixture\\Open report $&';el.dataset.optionId=String(i+1);
+      el.append(first,value);if(last)el.append(last);doc.body.append(el);let clicks=0;el.addEventListener('click',()=>clicks++);
+      return {el,first,value,last,kBefore,kAfter,raw:value.textContent,clicked:()=>clicks};
+    });await start(dom);
+    for(const s of samples){assert.equal(s.first.nodeValue,s.kBefore);assert.equal(s.last?.nodeValue||'',s.kAfter);assert.equal(s.value.textContent,s.raw);assert.equal(s.el.children[0],s.value);s.el.click();assert.equal(s.clicked(),1);}
+    dom.window.close();return {labels:samples.length,path_identity:true,listeners:true};
+  });
+  await check('split_permission_scope_and_path_changes',async()=>{
+    const dom=await page(),doc=dom.window.document;
+    const label=doc.createElement('label'),before=doc.createTextNode("Yes, and always allow '"),value=doc.createElement('strong'),after=doc.createTextNode("' in this conversation");
+    value.textContent='G:\\Fixture\\Auto';label.append(before,value,after);doc.body.append(label);await start(dom);
+    assert.equal(after.nodeValue,"' 경로를 이 대화에서 항상 허용");
+    // React can update only the changed fragment and retain the other nodes.
+    after.nodeValue="'";value.textContent='Default';await pause(80);
+    assert.equal(before.nodeValue,"예, '");assert.equal(after.nodeValue,"' 경로를 항상 허용");assert.equal(value.textContent,'Default');
+    after.nodeValue="' in this conversation";await pause(80);
+    assert.equal(after.nodeValue,"' 경로를 이 대화에서 항상 허용");
+    for(let i=0;i<3;i++){value.firstChild.nodeValue='G:\\Fixture\\Open '+i;await pause(50);assert.equal(value.textContent,'G:\\Fixture\\Open '+i);}
+    dom.window.close();return {scope_changes:2,path_changes:4};
+  });
+  await check('split_permission_text_inside_user_content_is_preserved',async()=>{
+    const dom=await page(),doc=dom.window.document;
+    const nodes=['markdown','prose','monaco-editor'].map(className=>{
+      const wrap=doc.createElement('div');wrap.className=className;
+      const label=doc.createElement('label');label.append("Yes, and always allow '");const strong=doc.createElement('strong');strong.textContent='Default';label.append(strong,"' in this conversation");wrap.append(label);doc.body.append(wrap);return wrap;
+    });const original=nodes.map(x=>x.innerHTML);await start(dom);
+    nodes.forEach((node,i)=>assert.equal(node.innerHTML,original[i]));dom.window.close();return {contexts:nodes.length};
+  });
+  await check('running_status_and_dynamic_error_labels',async()=>{
+    const dom=await page();const samples=[
+      ['In progress','진행 중'],['Not started','시작 전'],['1 file changed','파일 1개 변경됨'],['3 files changed','파일 3개 변경됨'],
+      ['Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 2h11m3s.','개인 사용 한도를 소진했습니다. 구독을 업그레이드하면 한도를 늘릴 수 있습니다. 2시간 11분 3초 후에 한도가 갱신됩니다.'],
+      ['Load older messages, 12 of 20 shown','이전 메시지 불러오기, 20개 중 12개 표시'],
+      ['No more older messages, 6 of 6 shown','이전 메시지 없음, 6개 중 6개 표시'],
+      ['Model: Gemini 4 Carbon High, Model cannot be changed while the agent is running','모델: 제미나이 4 카본 높음, 에이전트 실행 중에는 모델을 변경할 수 없습니다'],
+      ['Agent permissions preset selector, current: Auto, Permissions cannot be changed while the agent is running','에이전트 권한 기본 설정: 자동, 에이전트 실행 중에는 권한을 변경할 수 없습니다']
+    ];const nodes=samples.map(([a,b])=>({el:element(dom,'button',a),expected:b}));await start(dom);
+    for(const n of nodes)assert.equal(n.el.textContent,n.expected);dom.window.close();return {cases:samples.length};
+  });
   await check('all_dynamic_patterns_render_korean',async()=>{
     const dom=await page();
     const nodes=patterns.map(p=>({p,el:element(dom,'button',p.source.replace(/\{(\d+)\}/g,(_,n)=>'값'+n))}));

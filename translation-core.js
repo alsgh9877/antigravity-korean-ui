@@ -6,8 +6,13 @@ function createKoreanTranslator(translations, patternDefinitions) {
     const source = definition.source.replace(/\s+/g, " ").trim();
     const parts = source.split(/\{\d+\}/);
     return {...definition, prefix: parts[0], specificity: parts.join("").length,
-      expression: new RegExp("^" + parts.map(escapeRegex).join("([\\s\\S]*?)") + "$")};
+      expression: new RegExp("^" + parts.map(escapeRegex).join("([\\s\\S]*?)") + "$"),
+      rawExpression: definition.preserve_markup === true
+        ? new RegExp("^" + parts.map(part => escapeRegex(part).replace(/ /g, "\\s+")).join("([\\s\\S]*?)") + "$") : null};
   }).sort((a, b) => b.specificity - a.specificity);
+  const inlinePatterns = patternDefinitions.filter(definition => definition.preserve_markup === true)
+    .map(definition => ({source: definition.source.split("{0}"), target: definition.target.split("{0}")}))
+    .filter(pattern => pattern.source.length === 2 && pattern.target.length === 2);
 
   function duration(value) {
     return value.replace(/(\d+(?:\.\d+)?)\s*(days?|d)(?=\b|\d)/g, "$1일 ")
@@ -25,7 +30,7 @@ function createKoreanTranslator(translations, patternDefinitions) {
     if (depth < 3 && normalized.length <= 5000) {
       for (const pattern of patterns) {
         if (pattern.prefix && !normalized.startsWith(pattern.prefix)) continue;
-        const match = pattern.expression.exec(normalized);
+        const match = pattern.rawExpression ? pattern.rawExpression.exec(trimmed) : pattern.expression.exec(normalized);
         if (!match) continue;
         const localized = pattern.target.replace(/\{(\d+)\}/g, (_, index) => {
           const captured = match[Number(index) + 1] ?? "";
@@ -62,7 +67,10 @@ function createKoreanTranslator(translations, patternDefinitions) {
     if (/^Your [Pp]lan: /.test(trimmed)) return value.replace(/Your [Pp]lan: /, "현재 요금제: ");
     return value;
   }
-
-
+  // Only translate the fixed fragments around an opaque, emphasized value.
+  translate.inlineParts = (before, after) => {
+    const pattern = inlinePatterns.find(item => item.source[0] === before && item.source[1] === after);
+    return pattern ? {before: pattern.target[0], after: pattern.target[1]} : null;
+  };
   return translate;
 }
