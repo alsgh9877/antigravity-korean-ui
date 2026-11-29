@@ -53,6 +53,40 @@ if (electron_1.dialog) {
     };
 }
 """
+NATIVE_CONTEXT_MENU_HOOK = """
+// IPC conversation menus are native Electron menus, outside the DOM translator.
+// Match stable action IDs: user conversation/project/group names are not translated.
+function localizeConversationContextMenu(menu, parent = '') {
+    const actions = new Set(['rename', 'pin', 'mark-read', 'copy', 'split', 'archive', 'delete', 'restore']);
+    for (const item of menu.items ?? []) {
+        const id = item.id ?? '';
+        const knownAction = parent === 'copy' ? /^copy-\\d+$/.test(id)
+            : parent === 'split' ? /^split-\\d+$/.test(id) : actions.has(id);
+        if (knownAction && typeof item.label === 'string') {
+            const replacement = koreanMenuLabels[item.label];
+            if (typeof replacement === 'string') item.label = replacement;
+        }
+        if (item.submenu && (id === 'copy' || id === 'split')) {
+            localizeConversationContextMenu(item.submenu, id);
+        }
+    }
+}
+const koreanPopupPrototype = electron_1.Menu && electron_1.Menu.prototype;
+if (koreanPopupPrototype && typeof koreanPopupPrototype.popup === 'function'
+        && !koreanPopupPrototype.popup.__antigravityKoreanContextMenu) {
+    const originalPopup = koreanPopupPrototype.popup;
+    const localizedPopup = function(...args) {
+        const ids = new Set((this.items ?? []).map(item => item.id));
+        const conversationActions = ids.has('rename') && ids.has('copy')
+            && (ids.has('mark-read') || ids.has('split'));
+        const archivedActions = ids.has('restore') && ids.has('delete');
+        if (conversationActions || archivedActions) localizeConversationContextMenu(this);
+        return originalPopup.apply(this, args);
+    };
+    Object.defineProperty(localizedPopup, '__antigravityKoreanContextMenu', {value: true});
+    koreanPopupPrototype.popup = localizedPopup;
+}
+"""
 
 
 def digest(data):
@@ -203,7 +237,7 @@ function localizeNativeMenu(menu) {
 }
 """
     files["dist/menu.js"] = menu.encode("utf-8")
-    files["dist/menu.js"] += ("\n" + core + "\nconst koreanNativeTranslate = createKoreanTranslator(koreanMenuLabels, " + json.dumps(patterns, ensure_ascii=False) + ");\n" + NATIVE_DIALOG_HOOK).encode("utf-8")
+    files["dist/menu.js"] += ("\n" + core + "\nconst koreanNativeTranslate = createKoreanTranslator(koreanMenuLabels, " + json.dumps(patterns, ensure_ascii=False) + ");\n" + NATIVE_DIALOG_HOOK + NATIVE_CONTEXT_MENU_HOOK).encode("utf-8")
     updater = files["dist/updater.js"].decode("utf-8")
     for name, english in (("CheckForUpdates", "Check for Updates"),
                           ("CheckingForUpdates", "Checking for Updates..."),
@@ -279,7 +313,9 @@ def require_closed_app(app_dir):
     command = (
         "$ErrorActionPreference='Stop'; "
         "$running=Get-CimInstance Win32_Process -Filter \"Name='Antigravity.exe'\" | "
-        "Where-Object { $_.ExecutablePath -eq $env:ANTIGRAVITY_KO_TARGET }; "
+        "Where-Object { $processPath=$_.ExecutablePath; "
+        "if($processPath -and $processPath.StartsWith('\\\\?\\')){$processPath=$processPath.Substring(4)}; "
+        "$processPath -ieq $env:ANTIGRAVITY_KO_TARGET }; "
         "if($running){exit 10}; exit 0"
     )
     result = subprocess.run(
@@ -315,7 +351,8 @@ def closed_app_guard(app_dir):
     # prevents an installer replacing this executable during the critical section.
     handle = create(executable, 0x80000000, 0, None, 3, 0x80, None)
     if handle == wintypes.HANDLE(-1).value:
-        raise ValueError("Close Antigravity before patching; could not exclusively guard its executable")
+        error = ctypes.get_last_error()
+        raise ValueError(f"Close Antigravity before patching; could not exclusively guard its executable (Windows error {error}: {ctypes.FormatError(error).strip()})")
     try:
         require_closed_app(app_dir)
         yield
@@ -352,14 +389,22 @@ class Patch:
             backup_ok = (digest(original) == previous.get("originalSHA256")
                          and original_support["version"] == self.version
                          and (original_support["reviewedBuild"] or original_support["compatibleModules"]))
-        own_patch = backup_ok and digest(current) == previous.get("patchedSHA256")
+        installed_patch = backup_ok and digest(current) == previous.get("patchedSHA256")
+        # A failed/paused replacement leaves the previously installed patch in place.
+        # Retain ownership of that exact recorded input, without reporting the new
+        # candidate installed. install() still deterministically rebuilds and verifies it.
+        pending_patch = (backup_ok and MARKER in files.get("dist/preload.js", b"")
+                         and digest(current) == previous.get("expectedInstalledSHA256")
+                         and self.prepared.is_file()
+                         and digest(self.prepared.read_bytes()) == previous.get("patchedSHA256"))
+        own_patch = installed_patch or pending_patch
         return {
             "version": package.get("version"), "sha256": digest(current),
             "supportedOriginal": support["reviewedBuild"],
             "compatibleModules": support["compatibleModules"], "compatibility": "managed_patch" if own_patch else support["proof"],
             "koreanPatchDetected": MARKER in files.get("dist/preload.js", b""),
             "backupAvailable": backup_ok, "managedPatch": own_patch,
-            "patchCurrent": own_patch and previous.get("patchSourceSHA256") == source_digest(),
+            "patchCurrent": installed_patch and previous.get("patchSourceSHA256") == source_digest(),
             "stateDirectory": str(self.state_dir),
         }
 

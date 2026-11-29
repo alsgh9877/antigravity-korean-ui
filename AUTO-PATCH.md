@@ -86,4 +86,4 @@ cargo test --manifest-path auto-patch/Cargo.toml --locked
 python tests/test_auto.py auto-patch/target/release/AntigravityKoreanAuto.exe
 ```
 
-개발 시험은 Rust로 컴파일한 소유 시험 앱을 실행해 실제 시작 시점의 ASAR를 기록합니다. 공식 Google 업데이트를 새로 설치한 시험과 구분합니다. [v0.3.1 검증](VALIDATION-v0.3.1.md)
+개발 시험은 Rust로 컴파일한 소유 시험 앱을 실행해 실제 시작 시점의 ASAR를 기록합니다. 공식 Google 업데이트를 새로 설치한 시험과 구분합니다. [v0.3.2 검증](VALIDATION-v0.3.2.md)

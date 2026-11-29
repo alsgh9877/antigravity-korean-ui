@@ -1,10 +1,12 @@
 # Antigravity Korean UI
 
-Windows용 Antigravity 데스크톱 앱의 메뉴, 버튼, 권한 설명과 오류 안내를 한국어로 표시하는 커뮤니티 패치입니다. **v0.3.1은 상시 감시를 제거하고 업데이트 후 전용 바로가기로 실행할 때 한 번 확인·적용합니다.** 고정 문구 3,352개와 동적 문구 368개 유형을 사용합니다.
+Windows용 Antigravity 데스크톱 앱의 메뉴, 버튼, 권한 설명과 오류 안내를 한국어로 표시하는 커뮤니티 패치입니다. **v0.3.2는 대화의 기본 팝업과 복사·분할 하위 메뉴까지 번역합니다.** 전용 바로가기로 실행할 때 한 번 확인·적용하며 상시 감시를 사용하지 않습니다. 고정 문구 3,352개와 동적 문구 368개 유형을 사용합니다.
+
+App 2.36.0에서 해당 메뉴의 실제 한국어 표시를 확인했습니다. [메뉴 검증 기록](VALIDATION-native-context-20261129.md)
 
 검토한 원본은 **Antigravity App 2.35.0과 2.35.2, Windows 11 x64**입니다. 앱 버전·원본 전체 SHA-256을 검사하고, 자동 모드의 추가 호환 조건은 [자동 적용 설명서](AUTO-PATCH.md)에 적었습니다.
 
-[최신 배포](https://github.com/kimyoohan/antigravity-korean-ui/releases/latest) · [English guide](README.en.md) · [검증 기록](VALIDATION-v0.3.1.md) · [출처와 라이선스](NOTICE.md)
+[최신 배포](https://github.com/kimyoohan/antigravity-korean-ui/releases/latest) · [English guide](README.en.md) · [검증 기록](VALIDATION-v0.3.2.md) · [출처와 라이선스](NOTICE.md)
 
 ## 수동 적용
 

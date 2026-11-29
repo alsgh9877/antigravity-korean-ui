@@ -1,6 +1,6 @@
 # Antigravity Korean UI
 
-A community Korean UI patch for the Windows Antigravity desktop app. **0.3.1 removes resident monitoring and applies compatible updates once when the Korean shortcut is used**, retaining 3,352 exact translations and 368 dynamic patterns. Reviewed originals: **App 2.35.0 and 2.35.2, Windows 11 x64**. [Validation](VALIDATION-v0.3.1.md) · [Attribution](NOTICE.md)
+A community Korean UI patch for the Windows Antigravity desktop app. **0.3.2 translates native conversation context menus and their Copy/Split submenus.** Compatible updates are checked once when the Korean shortcut is used, with no resident monitoring. Includes 3,352 exact translations and 368 dynamic patterns. Reviewed originals: **App 2.35.0 and 2.35.2, Windows 11 x64**. Native conversation menus were also checked on App 2.36.0 through the identical-module compatibility path. [Validation](VALIDATION-v0.3.2.md) · [Menu verification](VALIDATION-native-context-20261129.md) · [Attribution](NOTICE.md)
 
 ## Manual installation
 
@@ -53,4 +53,4 @@ cargo build --manifest-path auto-patch/Cargo.toml --release --locked
 python tests/test_auto.py auto-patch/target/release/AntigravityKoreanAuto.exe
 ```
 
-Integration tests use test-owned ASARs, not Google updates or a live account. [Validation](VALIDATION-v0.3.1.md) records installed-App evidence and remaining English quota notices. User messages, code, terminals, input values and external pages remain protected. Google binaries, backups, credentials and user profiles are excluded from releases.
+Integration tests use test-owned ASARs, not Google updates or a live account. [Validation](VALIDATION-v0.3.2.md) records the package checks and links to installed-App evidence. User messages, code, terminals, input values and external pages remain protected. Google binaries, backups, credentials and user profiles are excluded from releases.

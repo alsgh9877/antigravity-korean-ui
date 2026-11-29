@@ -152,6 +152,28 @@ class PatchTests(unittest.TestCase):
             self.manager.install()
         self.assertEqual(self.archive.read_bytes(), changed)
 
+    def test_pending_upgrade_is_retryable_without_reporting_installed(self):
+        self.manager.prepare()
+        self.manager.install()
+        installed = self.archive.read_bytes()
+        with mock_patch.object(patch, "NATIVE_CONTEXT_MENU_HOOK", patch.NATIVE_CONTEXT_MENU_HOOK + "\n// updated native hook\n"), \
+                mock_patch.object(patch, "source_digest", return_value="updated-source"):
+            self.manager.prepare()
+            self.assertNotEqual(self.manager.prepared.read_bytes(), installed)
+            self.assertTrue(self.manager.status()["managedPatch"])
+            self.assertFalse(self.manager.status()["patchCurrent"])
+            with mock_patch.object(patch, "closed_app_guard", side_effect=ValueError("executable busy")):
+                with self.assertRaisesRegex(ValueError, "busy"):
+                    self.manager.install()
+            self.assertEqual(self.archive.read_bytes(), installed)
+            self.assertTrue(self.manager.status()["managedPatch"])
+            self.assertFalse(self.manager.status()["patchCurrent"])
+            self.manager.prepare()
+            self.manager.install()
+            self.assertTrue(self.manager.status()["patchCurrent"])
+            self.manager.restore()
+            self.assertEqual(self.archive.read_bytes(), self.original)
+
     def test_changed_target_during_preflight_is_preserved(self):
         self.manager.prepare()
         changed = fixture_archive("9.9.9")

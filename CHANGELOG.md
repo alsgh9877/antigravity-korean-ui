@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2 — 2026-11-29
+
+- Translate native conversation context menus, including Copy and Split submenus,
+  by stable action IDs immediately before Electron displays them.
+- Preserve user labels, action callbacks, shortcuts, enabled states and popup options.
+- Keep a prepared patch upgrade retryable after an interrupted replacement without
+  reporting that the candidate is installed.
+- Normalize extended Windows executable paths when checking that the App is closed;
+  retain the exclusive executable guard and deterministic ASAR rebuild.
+- Verify the menus on installed App 2.36.0 and add native-menu and retry regressions.
+
 ## 0.3.1 — 2026-11-27
 
 - Remove the resident monitor and Windows sign-in startup. The legacy `watch`
