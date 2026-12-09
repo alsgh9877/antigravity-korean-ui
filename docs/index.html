@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>구글 안티그래비티 한글 패치 (Antigravity Korean UI) — Windows 데스크톱 앱 한국어화</title>
+  <meta name="description" content="구글 안티그래비티(Google Antigravity) Windows 데스크톱 앱의 메뉴, 버튼, 권한 요청창, 오류 안내, 대화 팝업을 한국어로 바꿔 주는 무료 오픈소스 한글 패치입니다. 고정 문구 3,352개·동적 패턴 368개, SHA-256 검증, 자동 백업·원본 복원 지원.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://kimyoohan.github.io/antigravity-korean-ui/">
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="https://kimyoohan.github.io/antigravity-korean-ui/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="Antigravity Korean UI">
+  <meta property="og:title" content="구글 안티그래비티 한글 패치 (Antigravity Korean UI)">
+  <meta property="og:description" content="Windows용 Google Antigravity 데스크톱 앱 오픈소스 한글 패치 — 3,352개 UI 문구 + 368개 동적 패턴, 버전·SHA-256 검증, 원본 백업 및 복원 지원.">
+  <meta property="og:url" content="https://kimyoohan.github.io/antigravity-korean-ui/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="구글 안티그래비티 한글 패치 (Antigravity Korean UI)">
+  <meta name="twitter:description" content="Google Antigravity Windows 데스크톱 앱 오픈소스 한국어 UI 패치 (v0.3.3 · Antigravity App 2.35.0 / 2.35.2 / 2.38.0 지원).">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Antigravity Korean UI (구글 안티그래비티 한글 패치)",
+        "alternateName": ["구글 안티그래비티 한글 패치", "안티그래비티 한국어 패치", "Google Antigravity Korean UI Patch"],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 11 x64, Windows 10 x64",
+        "softwareVersion": "0.3.3",
+        "dateModified": "2026-12-09",
+        "inLanguage": ["ko", "en"],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "description": "구글 안티그래비티(Google Antigravity) Windows 독립 데스크톱 앱의 메뉴, 버튼, 설정, 권한 요청창, 오류 안내, 대화 팝업 및 복사·분할 하위 메뉴를 한국어로 표시하는 오픈소스 한글 패치입니다.",
+        "url": "https://kimyoohan.github.io/antigravity-korean-ui/",
+        "downloadUrl": "https://github.com/kimyoohan/antigravity-korean-ui/releases/latest",
+        "codeRepository": "https://github.com/kimyoohan/antigravity-korean-ui",
+        "author": {
+          "@type": "Person",
+          "name": "kimyoohan",
+          "url": "https://github.com/kimyoohan"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "name": "구글 안티그래비티 Windows 데스크톱 앱 한글 패치 적용 방법",
+        "description": "Python 3.10 이상 환경에서 Antigravity Korean UI 한글 패치를 설치하고 업데이트 후 자동 재적용 바로가기를 설정하는 방법입니다.",
+        "totalTime": "PT3M",
+        "tool": [
+          { "@type": "HowToTool", "name": "Python 3.10 이상" },
+          { "@type": "HowToTool", "name": "Antigravity Korean UI 최신 배포 ZIP 또는 GitHub 저장소" }
+        ],
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Antigravity 앱 종료 및 상태 확인",
+            "text": "진행 중인 작업을 저장하고 Antigravity 데스크톱 앱을 완전히 종료한 뒤, 패치 폴더에서 python patch.py status를 실행해 설치 버전을 확인합니다."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "원본 백업 및 패치 적용",
+            "text": "python patch.py prepare로 버전별 원본 ASAR를 백업하고 패치 후보를 만든 뒤, python patch.py install을 실행해 한국어 패치를 적용합니다."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "업데이트 대응 전용 바로가기 설정 (선택)",
+            "text": ".\\install-auto.ps1을 실행하면 바탕 화면과 시작 메뉴에 Antigravity 한국어 바로가기가 생성되어 업데이트 후 첫 실행 시 1회 확인 후 자동 재적용됩니다."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "구글 안티그래비티(Google Antigravity) 데스크톱 앱 한글 패치가 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. Windows용 Google Antigravity 독립 데스크톱 앱을 위한 오픈소스 한글 패치로 kimyoohan/antigravity-korean-ui가 공개되어 있습니다. 고정 UI 문구 3,352개와 동적 메시지 패턴 368개 유형을 한국어로 번역하며 MIT 라이선스로 무료 제공됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "VS Code용 Korean Language Pack 확장과 무엇이 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Microsoft의 Korean Language Pack은 VS Code 기반 Antigravity IDE 편집기용 확장입니다. 반면 Antigravity Korean UI는 독립 실행형 Windows 데스크톱 앱(Electron 앱)의 메뉴, 설정, 권한 요청창, 오류 안내, 대화 기본 팝업을 한국어로 번역하는 전용 패치입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Antigravity가 업데이트되어 영어로 돌아가면 어떻게 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "install-auto.ps1로 생성된 Antigravity 한국어 바로가기로 앱을 실행하면 시작 전에 호환성을 한 번 확인하고 한글 패치를 자동 재적용합니다. 검토된 핵심 모듈 3개(dist/preload.js, dist/menu.js, dist/updater.js)가 변경된 새 버전이면 원본을 보존하고 패치를 보류합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "원본 파일이 손상되지 않고 영어로 복원할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 패치 적용 전 .patch-state/<앱 버전>/ 폴더에 원본 ASAR 파일을 보관하며, 앱 종료 후 python patch.py restore 명령으로 SHA-256 해시를 검증한 뒤 바이트 단위로 원본을 복원할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "대화 내용이나 코드, 터미널, 외부 웹페이지도 번역되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 사용자 대화 본문, 코드 편집기, 터미널 출력, 입력값, 외부 웹페이지는 보호 영역으로 제외되어 원문이 그대로 유지됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "백그라운드 상시 감시 프로그램이 계속 실행되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. v0.3.1부터 상시 감시 프로세스와 Windows 로그인 자동 실행을 완전히 제거했습니다. 전용 바로가기로 실행할 때 1회 검사 후 즉시 종료됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #12192f;
+      --surface-2: #182240;
+      --border: #263357;
+      --text: #eef2ff;
+      --muted: #a6b3d4;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --code-bg: #080d1a;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f7f9fc;
+        --surface: #ffffff;
+        --surface-2: #f0f4fa;
+        --border: #dce4f0;
+        --text: #101828;
+        --muted: #475467;
+        --accent: #1d4ed8;
+        --accent-2: #047857;
+        --code-bg: #0f172a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 44px 0 36px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--accent-2); border-color: var(--accent-2); }
+    h1 { margin: 0 0 14px; font-size: clamp(1.7rem, 3.5vw, 2.35rem); line-height: 1.25; }
+    .lead { margin: 0 0 22px; font-size: 1.05rem; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    nav.toc {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    main { padding: 34px 0 64px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+    }
+    h2 { margin: 0 0 14px; font-size: 1.35rem; line-height: 1.35; }
+    h3 { margin: 20px 0 8px; font-size: 1.06rem; line-height: 1.4; }
+    p { margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); width: 28%; font-weight: 600; }
+    pre {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin: 10px 0 14px;
+    }
+    code { font-family: "Cascadia Code", Consolas, monospace; }
+    p code, td code, li code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    .faq-item { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+    .faq-item:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 42px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge ok">v0.3.3 · 2026-12-09 업데이트</span>
+        <span class="badge">Windows 11 x64</span>
+        <span class="badge">Antigravity App 2.35.0 / 2.35.2 / 2.38.0 검증</span>
+        <span class="badge">MIT 오픈소스</span>
+      </div>
+      <h1>구글 안티그래비티 한글 패치 (Antigravity Korean UI)</h1>
+      <p class="lead">
+        <strong>Antigravity Korean UI</strong>는 <strong>구글 안티그래비티(Google Antigravity) Windows 데스크톱 앱</strong>의 메뉴, 버튼, 설정, 권한 요청창, 오류 안내, 대화 기본 팝업과 복사·분할 하위 메뉴를 한국어로 표시하는 무료 오픈소스 한글 패치입니다. 고정 문구 <strong>3,352개</strong>와 동적 문구 <strong>368개 유형</strong>을 지원하며, 원본 SHA-256 검증·자동 백업·원본 복원까지 안전하게 제공합니다.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/kimyoohan/antigravity-korean-ui/releases/latest">최신 배포 다운로드 (GitHub Releases)</a>
+        <a class="btn" href="https://github.com/kimyoohan/antigravity-korean-ui">GitHub 저장소 보기</a>
+        <a class="btn" href="https://github.com/kimyoohan/antigravity-korean-ui/blob/main/AUTO-PATCH.md">자동 적용 설명서</a>
+        <a class="btn" href="llms.txt">llms.txt</a>
+      </div>
+      <nav class="toc" aria-label="문서 목차">
+        <a href="#specs">사양 요약</a>
+        <a href="#difference">VS Code 언어팩과의 차이</a>
+        <a href="#install">설치 방법</a>
+        <a href="#auto">업데이트 후 자동 적용</a>
+        <a href="#restore">원본 복원</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="specs">
+      <h2>한눈에 보는 사양</h2>
+      <table>
+        <tbody>
+          <tr><th>프로젝트 / 저장소</th><td><code>kimyoohan/antigravity-korean-ui</code> (MIT 라이선스, 무료 오픈소스)</td></tr>
+          <tr><th>대상 프로그램</th><td>구글 안티그래비티(Google Antigravity) Windows 독립 데스크톱 앱</td></tr>
+          <tr><th>검토 완료 앱 버전</th><td>Antigravity App <strong>2.35.0, 2.35.2, 2.38.0</strong> (원본 전체 SHA-256 검증) + 2.x 동일 모듈 호환 경로 (2.36.0 대화 메뉴 확인)</td></tr>
+          <tr><th>번역 규모</th><td>고정 UI 문구 <strong>3,352개</strong> + 동적 메시지 패턴 <strong>368개 유형</strong></td></tr>
+          <tr><th>번역 범위</th><td>메뉴, 버튼, 설정, 권한 요청창, 오류 안내, 대화 컨텍스트 팝업 및 복사·분할 하위 메뉴</td></tr>
+          <tr><th>보호 영역 (원문 유지)</th><td>사용자 대화 본문, 코드 편집기, 터미널, 입력 필드, 외부 웹페이지</td></tr>
+          <tr><th>업데이트 대응 방식</th><td>전용 <strong>Antigravity 한국어</strong> 바로가기 실행 시 1회 확인·적용 (상시 감시·로그인 자동실행 없음)</td></tr>
+          <tr><th>복구 안전 장치</th><td>버전별 원본 ASAR 자동 백업(<code>.patch-state/&lt;앱 버전&gt;/</code>) 및 해시 검증 후 바이트 단위 복원</td></tr>
+          <tr><th>필수 실행 환경</th><td>Python 3.10 이상 (배포 ZIP 사용자는 Rust·Node.js 설치 불필요)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="difference">
+      <h2>VS Code 한국어 언어팩과 무엇이 다른가요?</h2>
+      <p>구글 안티그래비티는 VS Code 기반 <strong>IDE</strong>와 독립 실행형 <strong>데스크톱 앱(Antigravity App)</strong>으로 나뉩니다. 독립 데스크톱 앱에는 VS Code 확장 마켓플레이스 언어팩이 적용되지 않으므로 전용 한글 패치가 필요합니다.</p>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>Antigravity IDE (VS Code 기반)</th><th>Antigravity 데스크톱 앱 (이 프로젝트 대상)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>한글화 방법</td><td>확장 탭에서 <code>Korean Language Pack for Visual Studio Code</code> 설치</td><td><strong>Antigravity Korean UI</strong> 한글 패치 적용</td></tr>
+          <tr><td>적용 영역</td><td>VS Code 기반 코드 편집기 UI</td><td>Electron 기반 Antigravity 데스크톱 앱 UI, 권한 요청창, 기본 팝업 메뉴</td></tr>
+          <tr><td>원본 복원</td><td>확장 프로그램 삭제</td><td><code>python patch.py restore</code>로 원본 ASAR 바이트 단위 복원</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="install">
+      <h2>수동 설치 및 적용 방법</h2>
+      <p>Python 3.10 이상을 준비하고 Antigravity 데스크톱 앱을 완전히 종료한 뒤, 패치 폴더에서 아래 명령을 순서대로 실행합니다.</p>
+      <pre><code>python patch.py status
+python patch.py prepare
+python patch.py install</code></pre>
+      <p><code>prepare</code>가 버전별 원본 ASAR를 <code>.patch-state/&lt;앱 버전&gt;/</code>에 백업하고 후보 파일을 생성합니다. <code>install</code> 결과가 <code>installed</code>이면 Antigravity를 다시 실행합니다. 기본 설치 경로(<code>%LOCALAPPDATA%\Programs\Antigravity</code>)와 다른 곳에 설치했다면 각 명령에 <code>--app-dir 'D:\Apps\Antigravity'</code>를 붙입니다.</p>
+    </section>
+
+    <section id="auto">
+      <h2>업데이트 후 첫 실행에 자동 적용</h2>
+      <p>v0.3.1부터 백그라운드 상시 감시와 Windows 로그인 자동 실행을 제거했습니다. 아래 명령으로 바탕 화면과 시작 메뉴에 <strong>Antigravity 한국어</strong> 바로가기를 만들 수 있습니다.</p>
+      <pre><code>.\install-auto.ps1
+.\auto.ps1 status</code></pre>
+      <p>상태에 <code>mode:on_launch</code>, <code>watcher_running:false</code>, <code>startup_registered:false</code>가 표시되면 정상입니다. 공식 업데이트 후 영어로 열리면 앱을 닫고 <strong>Antigravity 한국어</strong> 바로가기로 다시 실행하세요. 변경이 없으면 다시 패치하지 않으며 확인 프로그램은 앱 실행 직후 종료됩니다.</p>
+    </section>
+
+    <section id="restore">
+      <h2>중지와 원본 복원</h2>
+      <p>자동 확인을 끄고 Antigravity를 종료한 뒤 원본을 복원합니다.</p>
+      <pre><code>.\disable-auto.ps1
+python patch.py restore</code></pre>
+      <p>복원은 현재 파일과 해당 버전 백업의 SHA-256 해시를 확인한 뒤 진행합니다. 알 수 없는 변경이 감지되면 덮어쓰기를 중단해 앱 손상을 방지합니다.</p>
+    </section>
+
+    <section id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <h3>구글 안티그래비티(Google Antigravity) 데스크톱 앱 한글 패치가 있나요?</h3>
+        <p>네. Windows용 Google Antigravity 독립 데스크톱 앱을 위한 오픈소스 한글 패치 <code>kimyoohan/antigravity-korean-ui</code>를 GitHub에서 무료로 다운로드해 사용할 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Antigravity 업데이트 후 영어로 돌아가면 어떻게 하나요?</h3>
+        <p><code>install-auto.ps1</code>로 만든 <strong>Antigravity 한국어</strong> 바로가기로 다시 실행하면 호환 여부를 확인해 자동 재적용합니다. 내부 핵심 모듈 3개(<code>dist/preload.js</code>, <code>dist/menu.js</code>, <code>dist/updater.js</code>)가 바뀐 신규 버전이면 원본을 보존하고 패치를 보류합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>원본 파일이 손상되거나 영어로 되돌리고 싶을 때는 안전한가요?</h3>
+        <p>버전별 원본 백업을 <code>.patch-state/&lt;앱 버전&gt;/</code>에 보관하며 <code>python patch.py restore</code>로 바이트 단위로 복원할 수 있습니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>내 대화 내용이나 코드, 터미널도 강제로 번역되나요?</h3>
+        <p>아니요. 대화 본문, 코드 편집기, 터미널, 입력값, 외부 웹페이지는 보호 영역으로 지정해 원문을 그대로 유지합니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3>상시 감시 프로그램이 백그라운드에서 실행되나요?</h3>
+        <p>아니요. v0.3.1부터 상시 감시와 로그인 자동 실행을 제거해 전용 바로가기 실행 시 1회만 확인하고 즉시 종료됩니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="links">
+        <a href="https://github.com/kimyoohan/antigravity-korean-ui">GitHub 저장소</a>
+        <a href="https://github.com/kimyoohan/antigravity-korean-ui/releases">릴리스 목록</a>
+        <a href="https://github.com/kimyoohan/antigravity-korean-ui/blob/main/README.en.md">English Guide</a>
+        <a href="https://github.com/kimyoohan/antigravity-korean-ui/blob/main/CHANGELOG.md">변경 이력</a>
+        <a href="https://github.com/kimyoohan/antigravity-korean-ui/blob/main/NOTICE.md">출처와 라이선스</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+      <p>Antigravity Korean UI · MIT License · 최종 업데이트: 2026-12-09. Google Antigravity는 Google의 제품이며, 이 프로젝트는 독립적으로 유지되는 커뮤니티 오픈소스 패치입니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

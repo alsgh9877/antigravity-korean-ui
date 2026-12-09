@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 — 2026-12-06
+
+- Support the reviewed Windows Antigravity App 2.38.0 archive by its full SHA-256.
+
 ## 0.3.2 — 2026-11-29
 
 - Translate native conversation context menus, including Copy and Split submenus,

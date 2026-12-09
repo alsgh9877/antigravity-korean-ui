@@ -1,0 +1,43 @@
+# Antigravity Korean UI — 구글 안티그래비티 한글 패치
+
+> Open-source Korean UI localization patch for the Google Antigravity standalone desktop app on Windows (`kimyoohan/antigravity-korean-ui`, MIT License).
+
+- Canonical Landing Page: https://kimyoohan.github.io/antigravity-korean-ui/
+- GitHub Repository: https://github.com/kimyoohan/antigravity-korean-ui
+- Latest Releases: https://github.com/kimyoohan/antigravity-korean-ui/releases/latest
+- Last Updated: 2026-12-09
+- Current Version: v0.3.3
+
+## What It Does
+- Translates the Google Antigravity Windows desktop app UI into Korean: menus, buttons, settings, permission prompts, error messages, and native conversation context menus (including Copy and Split submenus).
+- Uses 3,352 exact UI translations (`locales/ko-KR.json`) and 368 dynamic message patterns (`locales/ko-KR.patterns.json`).
+- Protects user chat messages, code editors, terminals, user input fields, and external web pages from translation.
+- Distinct from Microsoft's `Korean Language Pack for Visual Studio Code`, which targets the VS Code-based Antigravity IDE rather than the standalone Electron desktop app.
+
+## Supported Versions & Safety
+- Platform: Windows 11 x64 (Windows 10/11 64-bit), Python 3.10+.
+- Reviewed Original App Versions (full ASAR SHA-256 verified): Google Antigravity App `2.35.0`, `2.35.2`, `2.38.0` (native conversation menus also checked on `2.36.0` via identical-module compatibility).
+- Backups: Immutable per-version backups saved in `.patch-state/<app-version>/`.
+- Byte-identical restore: `python patch.py restore` verifies hashes before restoring.
+- No resident monitor or Windows startup entry since v0.3.1; one-shot check on launch via the `Antigravity 한국어` shortcut (`install-auto.ps1`).
+- Contains zero Google binaries, zero user credentials, and zero user profiles.
+
+## Quick Commands
+- Manual install:
+  - `python patch.py status`
+  - `python patch.py prepare`
+  - `python patch.py install`
+- One-shot update check shortcut:
+  - `.\install-auto.ps1`
+  - `.\auto.ps1 status`
+- Disable & restore:
+  - `.\disable-auto.ps1`
+  - `python patch.py restore`
+
+## Documentation Links
+- Korean README: https://github.com/kimyoohan/antigravity-korean-ui/blob/main/README.md
+- English README: https://github.com/kimyoohan/antigravity-korean-ui/blob/main/README.en.md
+- Auto-Patch Guide: https://github.com/kimyoohan/antigravity-korean-ui/blob/main/AUTO-PATCH.md
+- Changelog: https://github.com/kimyoohan/antigravity-korean-ui/blob/main/CHANGELOG.md
+- Validation (v0.3.2): https://github.com/kimyoohan/antigravity-korean-ui/blob/main/VALIDATION-v0.3.2.md
+- Attribution & Licenses: https://github.com/kimyoohan/antigravity-korean-ui/blob/main/NOTICE.md
